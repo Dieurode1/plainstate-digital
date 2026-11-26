@@ -56,3 +56,92 @@ body::before {
   text-transform: uppercase;
   color: #6a7076;
 }
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes blink-dot {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.thinking-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--accent);
+  animation: blink-dot 1s ease-in-out infinite;
+}
+
+.thinking-dot:nth-child(2) { animation-delay: 0.15s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.3s; }
+
+.typing-caret {
+  color: var(--accent);
+  margin-left: 2px;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-soft,
+  .thinking-dot,
+  .typing-caret {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* hero briefing */
+.src-pill { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease, border-color .6s ease, color .6s ease; }
+.src-pill.is-on { opacity: 1; transform: none; }
+.wire { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s ease; }
+.wire.is-on { stroke-dashoffset: 0; }
+.wire-flow { stroke-dasharray: .03 .09; opacity: 0; transition: opacity .8s ease; }
+.wire-flow.is-on { opacity: .4; animation: wire-flow 1.8s linear infinite; }
+.wire-flow.is-on.is-busy { opacity: 1; }
+@keyframes wire-flow { to { stroke-dashoffset: -.36; } }
+.brief-card { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+.brief-card.is-on { opacity: 1; transform: none; }
+.brief-line { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.brief-line.is-on { opacity: 1; transform: none; }
+.live-dot { animation: live-pulse 2.4s ease-in-out infinite; }
+@keyframes live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.is-paused .wire-flow, .is-paused .live-dot, .is-paused .thinking-dot { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .src-pill, .wire, .brief-card, .brief-line { transition: none; }
+  .wire-flow.is-on { animation: none; opacity: 0; }
+  .live-dot { animation: none; }
+}
+
+/* mobile safety */
+html, body { overflow-x: clip; }
+body::before { pointer-events: none; }
+h1, h2, h3, p, li, a, span, summary { overflow-wrap: break-word; }
+img, video { max-width: 100%; height: auto; }
