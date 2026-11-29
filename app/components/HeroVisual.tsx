@@ -36,6 +36,9 @@ const CYCLE_MS = 9000;
 
 export function HeroVisual() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const glareRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(true);
   const [paused, setPaused] = useState(false);
   const [step, setStep] = useState(0);
@@ -107,6 +110,7 @@ export function HeroVisual() {
         const next = (current + 1) % briefings.length;
         current = next;
         setUpdating(true);
+        window.dispatchEvent(new Event("briefing:update"));
         at(1200, () => {
           setUpdating(false);
           setTime(briefings[next].time);
@@ -126,17 +130,115 @@ export function HeroVisual() {
     return () => timers.forEach(clearTimeout);
   }, []);
 
+  // 2.5D: tilt the arch contents toward the mouse, with a soft light (desktop only)
+  useEffect(() => {
+    const root = rootRef.current;
+    const layer = tiltRef.current;
+    const glare = glareRef.current;
+    if (!root || !layer) return;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || reduce) return;
+
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    let raf = 0;
+
+    const tick = () => {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      layer.style.transform = `rotateX(${(-cy * 5).toFixed(2)}deg) rotateY(${(cx * 6).toFixed(2)}deg)`;
+      raf = Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(tick) : 0;
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const move = (e: PointerEvent) => {
+      const r = root.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      tx = Math.max(-1, Math.min(1, (x - 0.5) * 2));
+      ty = Math.max(-1, Math.min(1, (y - 0.5) * 2));
+      const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+      if (glare) {
+        glare.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+        glare.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+        glare.style.opacity = inside ? "1" : "0";
+      }
+      kick();
+    };
+    const leave = () => {
+      tx = 0;
+      ty = 0;
+      if (glare) glare.style.opacity = "0";
+      kick();
+    };
+
+    window.addEventListener("pointermove", move);
+    document.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
+  // Scroll exit: the arch tilts back while the briefing card lifts toward you and fades
+  useEffect(() => {
+    const root = rootRef.current;
+    const card = cardRef.current;
+    if (!root || !card) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.style.transformOrigin = "50% 100%";
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const r = root.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, -r.top / (r.height * 0.9)));
+      if (p === 0) {
+        root.style.transform = "";
+        card.style.translate = "";
+        card.style.opacity = "";
+        return;
+      }
+      const e = p * p * (3 - 2 * p);
+      root.style.transform = `perspective(1100px) rotateX(${(e * 10).toFixed(2)}deg) translateY(${(e * 24).toFixed(1)}px) scale(${(1 - e * 0.05).toFixed(3)})`;
+      card.style.translate = `0 ${(-e * 40).toFixed(1)}px ${(45 + e * 90).toFixed(1)}px`;
+      card.style.opacity = (1 - e * 0.85).toFixed(3);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   const streaming = step >= 2;
 
   return (
     <div
       ref={rootRef}
-      className={`relative min-h-[460px] overflow-hidden rounded-t-[200px] rounded-b-xl bg-accent-tint ${
+      className={`relative min-h-[460px] overflow-hidden [perspective:900px] rounded-t-[200px] rounded-b-xl bg-accent-tint/50 ring-1 ring-white/60 backdrop-blur-[5px] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_30px_60px_-30px_rgba(11,122,118,0.35)] ${
         paused ? "is-paused" : ""
       }`}
     >
-      <div className="relative flex min-h-[460px] flex-col px-5 pb-5 pt-24 sm:px-8 sm:pb-8">
-        <div className="grid grid-cols-4 gap-2">
+      <div
+        ref={glareRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
+        style={{ background: "radial-gradient(420px circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,0.5), transparent 60%)" }}
+      />
+      <div ref={tiltRef} className="relative flex min-h-[460px] flex-col px-5 pb-5 pt-24 transform-3d will-change-transform sm:px-8 sm:pb-8">
+        <div className="grid grid-cols-4 gap-2 translate-z-[30px]">
           {sources.map((name, i) => (
             <div
               key={name}
@@ -151,7 +253,7 @@ export function HeroVisual() {
           ))}
         </div>
 
-        <svg viewBox="0 0 400 80" preserveAspectRatio="none" className="h-14 w-full" aria-hidden="true">
+        <svg viewBox="0 0 400 80" preserveAspectRatio="none" className="h-14 w-full translate-z-[15px]" aria-hidden="true">
           {sources.map((name, i) => {
             const x = 50 + i * 100;
             const d = `M ${x} 0 C ${x} 45, 200 35, 200 80`;
@@ -182,7 +284,7 @@ export function HeroVisual() {
           })}
         </svg>
 
-        <div className={`glass-card brief-card p-5 ${streaming ? "is-on" : ""}`}>
+        <div ref={cardRef} className={`glass-card brief-card p-5 translate-z-[45px] ${streaming ? "is-on" : ""}`}>
           <div className="flex items-center justify-between gap-3">
             <span className="eyebrow">Live briefing</span>
             <span className="flex items-center gap-2 font-mono text-[11px] text-muted">

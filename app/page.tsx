@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CostCalculator from "./components/CostCalculator";
 import HeroVisual from "./components/HeroVisual";
+import { NetworkField } from "./components/NetworkField";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import AskDemo from "./components/AskDemo";
@@ -88,7 +89,8 @@ export default function Home() {
     <main className="min-h-dvh">
       <SiteHeader />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-10 md:grid-cols-[1.15fr_1fr] md:pt-20">
+      <section className="relative isolate mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-10 md:grid-cols-[1.15fr_1fr] md:pt-20">
+        <NetworkField />
         <div>
           <p className="eyebrow mb-5">AI business intelligence · South Florida</p>
           <h1 className="text-4xl font-light leading-[1.05] tracking-[-0.03em] md:text-6xl">
@@ -106,7 +108,8 @@ export default function Home() {
         <HeroVisual />
       </section>
 
-      <div className="deep-band relative left-1/2 w-screen -translate-x-1/2 py-10">
+      <div className="deep-band relative isolate left-1/2 w-screen -translate-x-1/2 py-10">
+        <NetworkField tone="deep" />
         <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-24">
           <SectionHeading
@@ -224,7 +227,8 @@ export default function Home() {
 
       <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-24">
-          <div className="deep-card px-8 py-16 text-center md:px-16">
+          <div className="relative isolate overflow-hidden deep-card px-8 py-16 text-center md:px-16">
+          <NetworkField tone="deep" contained />
             <p className="eyebrow mb-5">Start here</p>
             <h2 className="mx-auto max-w-3xl text-3xl font-light leading-[1.1] tracking-[-0.03em] md:text-5xl">
               See what your numbers have been trying to tell you.
