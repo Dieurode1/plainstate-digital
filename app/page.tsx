@@ -41,7 +41,7 @@ const services = [
 ];
 
 const steps = [
-  { n: "01", title: "Review", body: "A free 30-minute call. We look at how you track your numbers today and where the hours go. Afterward you get a short write-up: the questions AI could answer for you, the tasks worth automating, and a rough count of the hours you'd get back." },
+  { n: "01", title: "Review", body: "A free 30-minute call about how you run your numbers today. Afterward you get a clear picture of where AI fits in your business: the decisions it can sharpen, the work it can take on, and what it's worth to you." },
   { n: "02", title: "Plan", body: "If something's worth building, we scope it with a clear price and timeline before any work starts." },
   { n: "03", title: "Build", body: "We connect your systems, get the data right, and set up the reports, agents and automations. You see it working before it goes live." },
   { n: "04", title: "Support", body: "We keep it running, fix what breaks and adjust it as your business changes." },
