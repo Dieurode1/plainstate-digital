@@ -1,10 +1,13 @@
 import Link from "next/link";
 import CostCalculator from "./components/CostCalculator";
 import HeroVisual from "./components/HeroVisual";
+import { AgentApprove } from "./components/AgentApprove";
+import { AskBusiness } from "./components/AskBusiness";
+import { BusinessToday } from "./components/BusinessToday";
+import { ItNotices } from "./components/ItNotices";
 import { NetworkField } from "./components/NetworkField";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
-import AskDemo from "./components/AskDemo";
 import Reveal from "./components/Reveal";
 
 const checklist = [
@@ -108,18 +111,18 @@ export default function Home() {
         <HeroVisual />
       </section>
 
+      <BusinessToday />
+
+      <ItNotices />
+
       <div className="deep-band relative isolate left-1/2 w-screen -translate-x-1/2 py-10">
         <NetworkField tone="deep" />
-        <Reveal>
-        <section className="mx-auto max-w-6xl px-6 py-24">
-          <SectionHeading
-            eyebrow="Ask your business"
-            title="Questions you'd normally wait days to answer."
-          />
-          <AskDemo />
-        </section>
-      </Reveal>
+        <AskBusiness />
       </div>
+
+      <AgentApprove />
+
+      <CostCalculator />
 
       <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-24">
@@ -174,13 +177,6 @@ export default function Home() {
               name on them.
             </p>
           </div>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section className="mx-auto max-w-6xl px-6 py-24">
-          <SectionHeading eyebrow="Quick math" title="What's manual reporting costing you?" />
-          <CostCalculator />
         </section>
       </Reveal>
 
