@@ -11,49 +11,51 @@ import { SiteHeader } from "./components/SiteHeader";
 import Reveal from "./components/Reveal";
 
 const checklist = [
-  "Your numbers live in five different places and nobody fully trusts the totals.",
-  "Someone spends hours every week pulling reports together by hand.",
-  "You find out about problems after they've already cost you money.",
-  "Simple questions about your business take days to answer.",
-  "Your team types the same information into more than one system.",
-  "You want to use AI but aren't sure where it would actually help.",
+  "You're making big calls on instinct because the real numbers take too long to get.",
+  "You're never quite sure how much cash you'll have a few weeks from now.",
+  "Late payments and slow months catch you by surprise.",
+  "Someone loses hours every week pulling reports together or chasing follow-ups.",
+  "You know AI could help, but you're not sure where it fits or whether you can trust it.",
 ];
 
 const services = [
   {
     n: "01",
     title: "AI business intelligence",
-    body: "Ask questions about your business in plain English. Get reports that build themselves and alerts when something changes.",
+    body: "Ask your business anything in plain English. See where your cash, sales and customers are heading, and why, before it shows up in the bank.",
     href: "/#services",
   },
   {
     n: "02",
     title: "AI agents",
-    body: "Agents that watch your numbers, dig into the why, and send you a short summary of what matters.",
+    body: "AI that handles the follow-through: chasing late invoices, checking in with quiet customers, preparing reports. It shows you everything first. Nothing goes out without your OK.",
     href: "/#services",
   },
   {
     n: "03",
     title: "AI automation",
-    body: "Workflows that pull data from the systems you already use, so your numbers are always current.",
+    body: "The repetitive work between your apps, handled in the background, so your team gets hours back for the work only people can do.",
     href: "/#services",
   },
 ];
 
 const steps = [
   { n: "01", title: "Review", body: "A free 30-minute call about how you run your numbers today. Afterward you get a clear picture of where AI fits in your business: the decisions it can sharpen, the work it can take on, and what it's worth to you." },
-  { n: "02", title: "Plan", body: "If something's worth building, we scope it with a clear price and timeline before any work starts." },
-  { n: "03", title: "Build", body: "We connect your systems, get the data right, and set up the reports, agents and automations. You see it working before it goes live." },
-  { n: "04", title: "Support", body: "We keep it running, fix what breaks and adjust it as your business changes." },
+  { n: "02", title: "Plan", body: "If AI fits, we start with your biggest win, priced and scheduled before any work begins. Then we build on it." },
+  { n: "03", title: "Build", body: "We set up your AI on your real numbers and agree on what each one means, so revenue is revenue everywhere. You see it working before it goes live." },
+  { n: "04", title: "Support", body: "We keep it running, fix anything that breaks, and keep tuning it based on how your team actually uses it." },
 ];
 
 const faqs = [
   { q: "Is my data safe? Who can see it?", a: "Your data stays in accounts set up in your name. Only the small team that builds and maintains your systems can get in, and we keep that list short." },
+  { q: "How is this different from the AI chatbots I already use?", a: "Those know the internet. This knows your business. It works from your own numbers, uses your definitions, and shows where every answer came from." },
   { q: "Do I need to be technical?", a: "No. If you can ask a question in an email, you can use what we build. We handle the setup and the upkeep." },
   { q: "Will it work with the software I already use?", a: "Usually, yes. Most accounting, sales and payment tools can be connected, and we'll check yours on the review call." },
   { q: "What does it cost?", a: "It depends on what we build, so every project is scoped after the free review. You'll know the price before anything starts." },
   { q: "Who fixes it if something breaks?", a: "We do. We keep an eye on everything we build and fix problems as they come up." },
   { q: "Is the review really free?", a: "Yes. It's thirty minutes, and if there's nothing worth building, we'll tell you." },
+  { q: "What if the AI gets something wrong?", a: "Every answer shows where it came from, and nothing goes out or changes without your OK. If something looks off, we fix it." },
+  { q: "Will this replace anyone on my team?", a: "No. It takes the repetitive work off their plate so they can spend more time on customers and growing the business." },
 ];
 
 const buttonClass =
@@ -101,8 +103,7 @@ export default function Home() {
             <span className="text-accent">without digging.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            We set up AI that watches your numbers, explains what changed, and
-            tells you what needs your attention.
+            AI that keeps an eye on your cash, sales and customers, explains what changed, and handles the follow-up. You make every call.
           </p>
           <div className="mt-8">
             <ReviewButton />
@@ -147,7 +148,8 @@ export default function Home() {
 
       <Reveal>
         <section id="services" className="mx-auto max-w-6xl px-6 py-24">
-          <SectionHeading eyebrow="What we do" title="AI that turns your numbers into answers." />
+          <SectionHeading eyebrow="What we do" title="Three ways AI fits into your business." />
+          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">Not another dashboard to check. AI built on your own numbers, around how you run your business.</p>
           <div className="grid gap-4 md:grid-cols-3">
             {services.map((s) => (
               <div key={s.n} className="glass-card flex flex-col p-7">
@@ -183,7 +185,7 @@ export default function Home() {
       <div className="relative left-1/2 w-screen -translate-x-1/2 bg-sand py-4">
         <Reveal>
         <section id="how-it-works" className="mx-auto max-w-6xl px-6 py-24">
-          <SectionHeading eyebrow="How it works" title="From first call to answers on autopilot." />
+          <SectionHeading eyebrow="How it works" title="From first call to working AI." />
           <div className="grid gap-8 md:grid-cols-4">
             {steps.map((s) => (
               <div key={s.n} className="border-t border-line pt-6">
@@ -229,6 +231,7 @@ export default function Home() {
             <h2 className="mx-auto max-w-3xl text-3xl font-light leading-[1.1] tracking-[-0.03em] md:text-5xl">
               See what your numbers have been trying to tell you.
             </h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted">Thirty minutes. A clear picture of where AI fits in your business.</p>
             <div className="mt-10 flex justify-center">
               <ReviewButton />
             </div>

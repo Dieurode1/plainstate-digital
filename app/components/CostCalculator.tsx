@@ -130,7 +130,8 @@ export function CostCalculator() {
             <p className="mt-1 text-[34px] font-light tracking-tight text-accent">{usd.format(shownCost)}</p>
           </div>
           <p className="border-t border-white/70 pt-4 text-[15px] text-foreground sm:col-span-2">
-            Even half of that back is <span className="font-medium">{usd.format(shownHalf)}</span> a year.
+            Even half of that back is <span className="font-medium">{usd.format(shownHalf)}</span> a year.{" "}
+            <span className="text-muted">And that&apos;s before the costly surprises it helps you catch.</span>
           </p>
         </div>
 
