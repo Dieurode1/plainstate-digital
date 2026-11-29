@@ -23,7 +23,7 @@ const services = [
     n: "01",
     title: "AI business intelligence",
     body: "Ask your business anything in plain English. See where your cash, sales and customers are heading, and why, before it shows up in the bank.",
-    href: "/#services",
+    href: "/services/ai-business-intelligence",
   },
   {
     n: "02",
