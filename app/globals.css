@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #e3e8e7;
-  --foreground: #111418;
+  --live: #19c2b5;
+  --sand: #f4ebdd;
+  --background: #f7f9f8;
+  --foreground: #0f1316;
   --muted: #50565c;
-  --accent: #0e7c7b;
-  --accent-tint: #bfe3de;
+  --accent: #0b7a76;
+  --accent-tint: #cff1ec;
   --card: #ffffff;
-  --line: #cfd6d5;
+  --line: #dde4e2;
 }
 
 @theme inline {
+  --color-live: var(--live);
+  --color-sand: var(--sand);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -33,20 +37,13 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(
-    120% 90% at 12% 0%,
-    #f1f5f4 0%,
-    #e3e8e7 55%,
-    #dde3e2 100%
-  );
+  background: radial-gradient(120% 90% at 12% 0%, #ffffff 0%, #f7f9f8 50%, #eef3f1 100%);
 }
 
 @utility glass-card {
   background: linear-gradient(180deg, #ffffff 0%, #fafcfc 100%);
   border-radius: 10px;
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 1px 2px rgba(17, 20, 24, 0.05);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(15,19,22,.06), 0 1px 2px rgba(15,19,22,.05), 0 10px 28px -14px rgba(15,19,22,.14);
 }
 
 @utility eyebrow {
@@ -54,7 +51,7 @@ body::before {
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #6a7076;
+  color: #5b6168;
 }
 
 @keyframes float-soft {
@@ -81,7 +78,7 @@ body::before {
   width: 7px;
   height: 7px;
   border-radius: 9999px;
-  background: var(--accent);
+  background: var(--live);
   animation: blink-dot 1s ease-in-out infinite;
 }
 
@@ -145,3 +142,21 @@ html, body { overflow-x: clip; }
 body::before { pointer-events: none; }
 h1, h2, h3, p, li, a, span, summary { overflow-wrap: break-word; }
 img, video { max-width: 100%; height: auto; }
+
+/* deep water */
+:root { --deep: #0c2b2d; }
+.deep-band, .deep-card {
+  --foreground: #eef8f6; --muted: #a9c9c5; --line: rgba(255,255,255,.14);
+  --accent: #3fd8c8; --accent-tint: rgba(63,216,200,.16); --live: #3fd8c8;
+  color: var(--foreground);
+}
+.deep-band { background: radial-gradient(60% 80% at 85% 0%, rgba(63,216,200,.14), transparent 70%), var(--deep); }
+.deep-card { background: radial-gradient(70% 120% at 90% 0%, rgba(63,216,200,.22), transparent 65%), var(--deep); border-radius: 16px; box-shadow: 0 24px 60px -28px rgba(12,43,45,.65); }
+.deep-band .eyebrow, .deep-card .eyebrow { color: #8fe3d9; }
+.deep-band .bg-accent, .deep-card .bg-accent { color: #0c2b2d; }
+.deep-band .glass-card, .deep-card .glass-card {
+  --foreground: #0f1316; --muted: #50565c; --line: #dde4e2;
+  --accent: #0b7a76; --accent-tint: #cff1ec; --live: #19c2b5;
+  color: var(--foreground);
+}
+.deep-band .glass-card .bg-accent { color: #fff; }

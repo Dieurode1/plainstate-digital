@@ -145,7 +145,7 @@ export function HeroVisual() {
               } ${streaming && updating ? "border-accent text-accent" : "border-white text-foreground"}`}
               style={{ transitionDelay: `${i * 90}ms` }}
             >
-              <span className={`h-1.5 w-1.5 rounded-full ${time ? "bg-accent" : "bg-line"}`} />
+              <span className={`h-1.5 w-1.5 rounded-full ${time ? "bg-live" : "bg-line"}`} />
               {name}
             </div>
           ))}
@@ -171,7 +171,7 @@ export function HeroVisual() {
                   d={d}
                   pathLength={1}
                   fill="none"
-                  stroke="var(--accent)"
+                  stroke="var(--live)"
                   strokeWidth={2.4}
                   strokeLinecap="round"
                   className={`wire-flow ${streaming ? "is-on" : ""} ${updating ? "is-busy" : ""}`}
@@ -197,7 +197,7 @@ export function HeroVisual() {
                 </>
               ) : (
                 <>
-                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-live" aria-hidden="true" />
                   Updated {time}
                 </>
               )}

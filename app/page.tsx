@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CostCalculator from "./components/CostCalculator";
 import HeroVisual from "./components/HeroVisual";
+import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import AskDemo from "./components/AskDemo";
 import Reveal from "./components/Reveal";
@@ -35,69 +36,20 @@ const services = [
   },
 ];
 
-const reviewItems = [
-  {
-    title: "Where your numbers live today",
-    body: "A simple map of your systems and how reports get made right now.",
-  },
-  {
-    title: "The questions AI could answer for you",
-    body: "The handful of questions about your business you'd want answered every week.",
-  },
-  {
-    title: "What's worth automating",
-    body: "The manual tasks worth handing off, with a rough estimate of hours saved.",
-  },
-];
-
 const steps = [
-  {
-    n: "01",
-    title: "Review",
-    body: "A free 30-minute call to learn how you run things and where your numbers come from.",
-  },
-  {
-    n: "02",
-    title: "Plan",
-    body: "A short written plan: what we'd build, what it would answer, and a clear quote.",
-  },
-  {
-    n: "03",
-    title: "Build",
-    body: "We connect your systems, get the data right, and set up your AI tools.",
-  },
-  {
-    n: "04",
-    title: "Support",
-    body: "We run it, keep an eye on it, and adjust as your business changes.",
-  },
+  { n: "01", title: "Review", body: "A free 30-minute call. We look at how you track your numbers today and where the hours go. Afterward you get a short write-up: the questions AI could answer for you, the tasks worth automating, and a rough count of the hours you'd get back." },
+  { n: "02", title: "Plan", body: "If something's worth building, we scope it with a clear price and timeline before any work starts." },
+  { n: "03", title: "Build", body: "We connect your systems, get the data right, and set up the reports, agents and automations. You see it working before it goes live." },
+  { n: "04", title: "Support", body: "We keep it running, fix what breaks and adjust it as your business changes." },
 ];
 
 const faqs = [
-  {
-    q: "What does AI business intelligence actually mean?",
-    a: "It means your numbers come to you. Instead of digging through reports, you get plain-English answers, weekly summaries, and alerts when something changes.",
-  },
-  {
-    q: "Do we need clean data before we start?",
-    a: "No. Connecting your systems and cleaning up the data is part of the work, and we handle it.",
-  },
-  {
-    q: "Will we have to switch software?",
-    a: "Usually not. We work with the tools you already use and connect them together.",
-  },
-  {
-    q: "Who owns our data?",
-    a: "You do. The data and the accounts are yours. We build, run, and maintain the AI tools that sit on top of it.",
-  },
-  {
-    q: "What does it cost?",
-    a: "It depends on what you need. After the free review you get a written plan with a clear quote, and you decide from there.",
-  },
-  {
-    q: "Is the review really free?",
-    a: "Yes. It's thirty minutes, and if there's nothing worth building, we'll tell you.",
-  },
+  { q: "Is my data safe? Who can see it?", a: "Your data stays in accounts set up in your name. Only the small team that builds and maintains your systems can get in, and we keep that list short." },
+  { q: "Do I need to be technical?", a: "No. If you can ask a question in an email, you can use what we build. We handle the setup and the upkeep." },
+  { q: "Will it work with the software I already use?", a: "Usually, yes. Most accounting, sales and payment tools can be connected, and we'll check yours on the review call." },
+  { q: "What does it cost?", a: "It depends on what we build, so every project is scoped after the free review. You'll know the price before anything starts." },
+  { q: "Who fixes it if something breaks?", a: "We do. We keep an eye on everything we build and fix problems as they come up." },
+  { q: "Is the review really free?", a: "Yes. It's thirty minutes, and if there's nothing worth building, we'll tell you." },
 ];
 
 const buttonClass =
@@ -154,7 +106,8 @@ export default function Home() {
         <HeroVisual />
       </section>
 
-      <Reveal>
+      <div className="deep-band relative left-1/2 w-screen -translate-x-1/2 py-10">
+        <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-24">
           <SectionHeading
             eyebrow="Ask your business"
@@ -163,6 +116,7 @@ export default function Home() {
           <AskDemo />
         </section>
       </Reveal>
+      </div>
 
       <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-24">
@@ -205,21 +159,17 @@ export default function Home() {
 
       <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-24">
-          <SectionHeading
-            eyebrow="The free AI insights review"
-            title="Thirty minutes. Three things you walk away with."
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            {reviewItems.map((item, i) => (
-              <div key={item.title} className="glass-card p-7">
-                <span className="font-mono text-xs text-accent">0{i + 1}</span>
-                <h3 className="mt-4 text-xl font-normal">{item.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{item.body}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10">
-            <ReviewButton />
+          <div className="glass-card grid gap-6 p-8 sm:p-10 md:grid-cols-[1fr_1.2fr] md:items-center">
+            <div>
+              <p className="eyebrow">Ownership</p>
+              <h2 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">
+                You own your data and your accounts.
+              </h2>
+            </div>
+            <p className="text-[17px] leading-relaxed text-muted">
+              We build it, run it and keep it working. Everything is set up in accounts with your
+              name on them.
+            </p>
           </div>
         </section>
       </Reveal>
@@ -231,7 +181,8 @@ export default function Home() {
         </section>
       </Reveal>
 
-      <Reveal>
+      <div className="relative left-1/2 w-screen -translate-x-1/2 bg-sand py-4">
+        <Reveal>
         <section id="how-it-works" className="mx-auto max-w-6xl px-6 py-24">
           <SectionHeading eyebrow="How it works" title="From first call to answers on autopilot." />
           <div className="grid gap-8 md:grid-cols-4">
@@ -245,6 +196,7 @@ export default function Home() {
           </div>
         </section>
       </Reveal>
+      </div>
 
       <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-24">
@@ -272,7 +224,7 @@ export default function Home() {
 
       <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-24">
-          <div className="glass-card px-8 py-16 text-center md:px-16">
+          <div className="deep-card px-8 py-16 text-center md:px-16">
             <p className="eyebrow mb-5">Start here</p>
             <h2 className="mx-auto max-w-3xl text-3xl font-light leading-[1.1] tracking-[-0.03em] md:text-5xl">
               See what your numbers have been trying to tell you.
@@ -284,28 +236,7 @@ export default function Home() {
         </section>
       </Reveal>
 
-      <footer className="mx-auto max-w-6xl border-t border-line px-6 py-12 text-sm text-muted">
-        <div className="flex flex-col justify-between gap-8 md:flex-row">
-          <div>
-            <p className="font-medium text-foreground">plainstate digital</p>
-            <p className="mt-2 max-w-xs">AI business intelligence for South Florida businesses.</p>
-          </div>
-          <div className="space-y-1">
-            <p>2125 Biscayne Blvd, Ste 204 #27697</p>
-            <p>Miami, FL 33137</p>
-          </div>
-          <div className="space-y-1">
-            <p>
-              <a href="mailto:dtassy@plainstatedigital.com" className="hover:text-foreground">
-                dtassy@plainstatedigital.com
-              </a>
-            </p>
-            <p>
-            </p>
-          </div>
-        </div>
-        <p className="mt-10 text-xs">© 2026 Plainstate Digital</p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
