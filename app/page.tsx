@@ -24,19 +24,19 @@ const services = [
     n: "01",
     title: "AI business intelligence",
     body: "Ask questions about your business in plain English. Get reports that build themselves and alerts when something changes.",
-    href: "/services/ai-business-intelligence",
+    href: "/#services",
   },
   {
     n: "02",
     title: "AI agents",
     body: "Agents that watch your numbers, dig into the why, and send you a short summary of what matters.",
-    href: "/services/ai-agents",
+    href: "/#services",
   },
   {
     n: "03",
     title: "AI automation",
     body: "Workflows that pull data from the systems you already use, so your numbers are always current.",
-    href: "/services/ai-automation",
+    href: "/#services",
   },
 ];
 

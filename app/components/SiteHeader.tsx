@@ -6,7 +6,7 @@ import { useState } from "react";
 const buttonClass =
   "inline-block rounded-md bg-accent px-6 py-3 text-[15px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:opacity-90";
 
-const navLinks = [{"href": "/services", "label": "Services"}, {"href": "/how-it-works", "label": "How it works"}, {"href": "/contact", "label": "Contact"}];
+const navLinks = [{"href": "/#services", "label": "Services"}, {"href": "/#how-it-works", "label": "How it works"}, {"href": "/contact", "label": "Contact"}];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -19,10 +19,10 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
-          <Link href="/services" className="transition hover:text-foreground">
+          <Link href="/#services" className="transition hover:text-foreground">
             Services
           </Link>
-          <Link href="/how-it-works" className="transition hover:text-foreground">
+          <Link href="/#how-it-works" className="transition hover:text-foreground">
             How it works
           </Link>
           <Link href="/contact" className="transition hover:text-foreground">
