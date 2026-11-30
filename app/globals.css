@@ -181,3 +181,13 @@ html { scroll-behavior: smooth; }
 .map-ring { transform-box: fill-box; transform-origin: center; animation: map-ring .9s ease-out forwards; }
 @keyframes map-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .map-scan, .map-ring { animation: none; opacity: 0; } }
+
+/* scene 2 phone */
+.drop-packet { animation: drop-packet 1.6s ease-in infinite; }
+@keyframes drop-packet {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(42px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .drop-packet { animation: none; opacity: 0; } }
