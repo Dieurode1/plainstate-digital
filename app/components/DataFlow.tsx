@@ -420,6 +420,9 @@ export default function DataFlow() {
               <span className="hidden md:inline">Without AI →</span>
             </span>
           </div>
+          <p className="mt-2 text-center font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted md:hidden">
+            Moves on its own · tap or drag it
+          </p>
 
           <div
             className="mt-4 hidden select-none md:block"
@@ -571,7 +574,11 @@ export default function DataFlow() {
             <svg
               ref={mSvgRef}
               viewBox={`0 0 ${MW} ${MH}`}
-              className="h-auto w-full select-none"
+              className="h-auto w-full cursor-pointer select-none"
+              onClick={(e) => {
+                move(toPosY(e.clientY));
+                pauseUntil.current = performance.now() + 3500;
+              }}
               role="img"
               aria-label="Six business systems. Above the line, connected through an AI layer into one central database. Below the line, a tangle of wires with duplicates and conflicting totals."
             >
@@ -695,6 +702,12 @@ export default function DataFlow() {
               </g>
             </svg>
             <div className="mt-3 rounded-xl border border-[color:var(--line)] bg-white px-3 py-2">
+              <div className="mb-1.5 flex items-baseline justify-between border-b border-[color:var(--line)] pb-1.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Fixed so far</span>
+                <span className="font-mono text-[12px]" style={{ color: fixedCount ? ACCENT : SAND_TEXT }}>
+                  {fixedCount} of {GROUPS.length}
+                </span>
+              </div>
               <Readout items={readout} />
             </div>
           </div>
@@ -744,23 +757,40 @@ export default function DataFlow() {
                         setSelected(isSel ? null : r.key);
                         pauseUntil.current = performance.now() + 6000;
                       }}
-                      className={`grid w-full gap-1 rounded-xl border px-3 py-2.5 text-left transition md:grid-cols-[9rem_9rem_1fr_10rem] md:items-center md:gap-3 ${
+                      className={`grid w-full gap-0.5 rounded-xl border px-3 py-2 text-left transition md:grid-cols-[9rem_9rem_1fr_10rem] md:items-center md:gap-3 md:py-2.5 ${
                         isSel ? "border-accent" : "border-[color:var(--line)] hover:border-accent/50"
                       }`}
                       style={{
                         background: isSel ? "rgba(207,241,236,0.6)" : r.isFixed ? "#ffffff" : "rgba(244,235,221,0.5)",
                       }}
                     >
-                      <span className="font-mono text-[11px] text-muted">
-                        {r.cell.src.map((s) => SOURCES[s].short).join(" · ")}
-                      </span>
-                      <span className="text-[14px] text-foreground">{r.cell.record}</span>
-                      <span className="text-[14px]" style={{ color: r.isFixed ? "var(--foreground)" : SAND_TEXT }}>
-                        {r.cell.value}
-                      </span>
-                      <span>
-                        <span className="inline-block rounded-full px-2.5 py-0.5 text-[12px]" style={chip(r.cell.tone)}>
+                      <span className="flex items-start justify-between gap-3 md:hidden">
+                        <span className="text-[14px] text-foreground">{r.cell.record}</span>
+                        <span
+                          className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11.5px]"
+                          style={chip(r.cell.tone)}
+                        >
                           {r.cell.tag}
+                        </span>
+                      </span>
+                      <span className="block text-[13px] leading-snug md:hidden">
+                        <span style={{ color: r.isFixed ? "var(--foreground)" : SAND_TEXT }}>{r.cell.value}</span>
+                        <span className="font-mono text-[11px] text-muted">
+                          {" · " + r.cell.src.map((s) => SOURCES[s].short).join(" · ")}
+                        </span>
+                      </span>
+                      <span className="hidden md:contents">
+                        <span className="font-mono text-[11px] text-muted">
+                          {r.cell.src.map((s) => SOURCES[s].short).join(" · ")}
+                        </span>
+                        <span className="text-[14px] text-foreground">{r.cell.record}</span>
+                        <span className="text-[14px]" style={{ color: r.isFixed ? "var(--foreground)" : SAND_TEXT }}>
+                          {r.cell.value}
+                        </span>
+                        <span>
+                          <span className="inline-block rounded-full px-2.5 py-0.5 text-[12px]" style={chip(r.cell.tone)}>
+                            {r.cell.tag}
+                          </span>
                         </span>
                       </span>
                     </button>

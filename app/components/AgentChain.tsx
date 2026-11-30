@@ -636,6 +636,209 @@ function WhyPanel({
   );
 }
 
+const PW = 340;
+const PH = 300;
+const PCX = 170;
+const PCY = 150;
+
+const MPOS = (() => {
+  const p = { job: { x: PCX, y: PCY } } as Record<AgentId | "job", Pt>;
+  const step = 360 / AGENTS.length;
+  AGENTS.forEach((a, i) => {
+    const t = ((-90 + i * step) * Math.PI) / 180;
+    p[a.id] = { x: r2(PCX + 128 * Math.cos(t)), y: r2(PCY + 106 * Math.sin(t)) };
+  });
+  return p;
+})();
+
+function mControl(a: AgentId | "job", b: AgentId): Pt {
+  const A = MPOS[a];
+  const B = MPOS[b];
+  const mx = (A.x + B.x) / 2;
+  const my = (A.y + B.y) / 2;
+  if (a === "job") return { x: mx, y: my };
+  return { x: r2(mx + (PCX - mx) * 0.55), y: r2(my + (PCY - my) * 0.55) };
+}
+
+function PhoneRing({
+  active,
+  involved,
+  edges,
+  curStep,
+  curFrom,
+  gating,
+  hubActive,
+  done,
+  reduce,
+  pkKey,
+}: {
+  active: AgentId | null;
+  involved: Set<AgentId>;
+  edges: { key: string; a: AgentId | "job"; b: AgentId; latest: boolean }[];
+  curStep: Step | null;
+  curFrom: AgentId | "job" | null;
+  gating: boolean;
+  hubActive: boolean;
+  done: boolean;
+  reduce: boolean;
+  pkKey: string;
+}) {
+  const handoff = curStep && curFrom && curFrom !== curStep.agent;
+  const line = done
+    ? "Handled. The summary is in the activity below."
+    : gating
+    ? "Waiting on you: one tap to send the change."
+    : curStep && handoff
+    ? `${curFrom === "job" ? "The job" : nameOf(curFrom as AgentId)} → ${nameOf(curStep.agent)}`
+    : curStep
+    ? `${nameOf(curStep.agent)} is working`
+    : "Starting…";
+  return (
+    <div className="sm:hidden">
+      <svg
+        viewBox={`0 0 ${PW} ${PH}`}
+        className="h-auto w-full"
+        role="img"
+        aria-label="Seven AI agents around one job, passing work to each other"
+      >
+        {AGENTS.map((a) => (
+          <line
+            key={`ms-${a.id}`}
+            x1={PCX}
+            y1={PCY}
+            x2={MPOS[a.id].x}
+            y2={MPOS[a.id].y}
+            stroke="white"
+            strokeOpacity={0.06}
+          />
+        ))}
+        {edges.map((x) => {
+          const A = MPOS[x.a];
+          const B = MPOS[x.b];
+          const C = mControl(x.a, x.b);
+          return (
+            <path
+              key={`me-${x.key}`}
+              d={`M${A.x} ${A.y} Q${C.x} ${C.y} ${B.x} ${B.y}`}
+              fill="none"
+              stroke="var(--live)"
+              strokeOpacity={x.latest ? 0.9 : 0.3}
+              strokeWidth={x.latest ? 2 : 1.25}
+              strokeDasharray={x.latest ? "5 6" : undefined}
+            >
+              {x.latest && !reduce && (
+                <animate attributeName="stroke-dashoffset" from="22" to="0" dur="0.8s" repeatCount="indefinite" />
+              )}
+            </path>
+          );
+        })}
+
+        {(hubActive || gating) && !reduce && (
+          <rect
+            x={PCX - 72}
+            y={PCY - 29}
+            width={144}
+            height={58}
+            rx={16}
+            fill="none"
+            stroke={gating ? "#C9A46A" : "var(--live)"}
+            strokeWidth={1.5}
+          >
+            <animate attributeName="opacity" values="0.8;0" dur="1.3s" repeatCount="indefinite" />
+          </rect>
+        )}
+        <rect
+          x={PCX - 66}
+          y={PCY - 23}
+          width={132}
+          height={46}
+          rx={13}
+          fill={gating ? "rgba(201,164,106,0.14)" : "rgba(255,255,255,0.06)"}
+          stroke={gating ? "#C9A46A" : hubActive ? "var(--live)" : "rgba(255,255,255,0.2)"}
+          strokeWidth={1.25}
+        />
+        <text
+          x={PCX}
+          y={PCY - 5}
+          textAnchor="middle"
+          className="font-mono"
+          fontSize={8.5}
+          letterSpacing={1.4}
+          fill={gating ? "#E3C48E" : "var(--muted)"}
+        >
+          {gating ? "WITH YOU" : "THE JOB"}
+        </text>
+        <text x={PCX} y={PCY + 12} textAnchor="middle" fontSize={12} fill="var(--foreground)">
+          {gating ? "Waiting on one tap" : "Rivera addition"}
+        </text>
+
+        {AGENTS.map((a) => {
+          const p = MPOS[a.id];
+          const isActive = active === a.id;
+          const isOn = isActive || involved.has(a.id);
+          const above = p.y < PCY - 10;
+          return (
+            <g key={`ma-${a.id}`}>
+              {isActive && !reduce && (
+                <circle cx={p.x} cy={p.y} r={19} fill="none" stroke="var(--live)" strokeWidth={2}>
+                  <animate attributeName="r" values="19;30" dur="1.4s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.7;0" dur="1.4s" repeatCount="indefinite" />
+                </circle>
+              )}
+              <circle
+                cx={p.x}
+                cy={p.y}
+                r={19}
+                fill={isActive ? "var(--live)" : isOn ? "rgba(25,194,181,0.16)" : "#10343a"}
+                stroke={isOn ? "var(--live)" : "rgba(255,255,255,0.22)"}
+                strokeWidth={1.5}
+                style={{ transition: "fill .4s, stroke .4s" }}
+              />
+              <g transform={`translate(${r2(p.x - 9.6)} ${r2(p.y - 9.6)}) scale(0.8)`}>
+                <path
+                  d={a.icon}
+                  fill="none"
+                  stroke={isActive ? "#0c2b2d" : "var(--foreground)"}
+                  strokeOpacity={isOn ? 1 : 0.7}
+                  strokeWidth={1.9}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </g>
+              <text
+                x={p.x}
+                y={above ? p.y - 27 : p.y + 35}
+                textAnchor="middle"
+                fontSize={11.5}
+                fill="var(--foreground)"
+                opacity={isOn ? 1 : 0.6}
+                style={{ transition: "opacity .4s" }}
+              >
+                {a.name}
+              </text>
+            </g>
+          );
+        })}
+
+        {!reduce && curStep && curFrom && curFrom !== curStep.agent && (
+          <g key={`mpk-${pkKey}`}>
+            <Packet a={MPOS[curFrom]} c={mControl(curFrom, curStep.agent)} b={MPOS[curStep.agent]} tag={curStep.tag} />
+          </g>
+        )}
+      </svg>
+
+      <div className="mt-1 min-h-[2.75rem] text-center" aria-live="polite">
+        <p className="text-[14px] text-foreground">{line}</p>
+        {!done && curStep?.reads && curStep.reads.length > 0 && (
+          <p className="mt-0.5 font-mono text-[11px] text-muted">
+            Checking: {curStep.reads.map((r) => SRC[r]).join(" · ")}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function AgentChain() {
   const rootRef = useRef<HTMLElement>(null);
   const manualRef = useRef(false);
@@ -648,6 +851,9 @@ export default function AgentChain() {
   const [hover, setHover] = useState<AgentId | null>(null);
   const [limit, setLimit] = useState(2500);
   const [pinned, setPinned] = useState<Record<string, boolean>>({});
+  const pickerRef = useRef<HTMLDivElement>(null);
+  const logRef = useRef<HTMLOListElement>(null);
+  const stickRef = useRef(true);
 
   useEffect(() => {
     setPinned({});
@@ -703,6 +909,37 @@ export default function AgentChain() {
     }
     return () => window.clearTimeout(t);
   }, [visible, ev, shown, done, reduce, run, steps]);
+
+  useEffect(() => {
+    const box = pickerRef.current;
+    if (!box || box.scrollWidth <= box.clientWidth + 1) return;
+    const btn = box.children[ev] as HTMLElement | undefined;
+    if (!btn) return;
+    const left = box.scrollLeft + btn.getBoundingClientRect().left - box.getBoundingClientRect().left - 16;
+    box.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+  }, [ev, reduce]);
+
+  useEffect(() => {
+    stickRef.current = true;
+    if (logRef.current) logRef.current.scrollTop = 0;
+  }, [ev, limit]);
+
+  useEffect(() => {
+    stickRef.current = true;
+  }, [shown]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const id = window.setInterval(() => {
+      const el = logRef.current;
+      if (!el || !stickRef.current || el.scrollHeight <= el.clientHeight) return;
+      const last = el.lastElementChild as HTMLElement | null;
+      const maxTop = el.scrollHeight - el.clientHeight;
+      const target = last ? Math.min(maxTop, Math.max(0, last.offsetTop - 4)) : maxTop;
+      if (Math.abs(el.scrollTop - target) > 2) el.scrollTop = target;
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [visible]);
 
   const pick = (i: number) => {
     manualRef.current = true;
@@ -778,7 +1015,7 @@ export default function AgentChain() {
           <p className="mt-4 text-lg text-muted">
             Something changes on a job. Pick an event and watch the agents pass the work along.
           </p>
-          <p className="mt-2 text-[15px] text-muted">Not a builder? Swap in your own business. The names change, the chain reactions don\'t.</p>
+          <p className="mt-2 text-[15px] text-muted">Not a builder? Swap in your own business. The names change, the chain reactions don&apos;t.</p>
           <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
             Sample builder · Home addition · Sample data
           </p>
@@ -786,7 +1023,11 @@ export default function AgentChain() {
 
         <div className="deep-card relative mt-10 overflow-hidden rounded-[28px] p-4 sm:p-6 lg:p-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Pick what happens</p>
-          <div className="-mx-4 mt-3 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          <div className="relative mt-3">
+          <div
+            ref={pickerRef}
+            className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          >
             {EVENTS.map((x, i) => {
               const on = i === ev;
               const p = done ? 100 : (shown / steps.length) * 100;
@@ -814,6 +1055,8 @@ export default function AgentChain() {
                 </button>
               );
             })}
+          </div>
+          <div className="pointer-events-none absolute -right-4 bottom-1 top-0 w-14 bg-gradient-to-l from-[var(--deep)] to-transparent sm:hidden" />
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -1060,31 +1303,23 @@ export default function AgentChain() {
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2 sm:hidden">
-                {AGENTS.map((a) => {
-                  const isActive = active === a.id;
-                  const isOn = involved.has(a.id);
-                  return (
-                    <span
-                      key={a.id}
-                      className={`rounded-full border px-3 py-1.5 text-[13px] transition ${
-                        isActive
-                          ? "border-live bg-live text-[#0c2b2d]"
-                          : isOn
-                          ? "border-live/70 text-foreground"
-                          : "border-white/15 text-foreground/60"
-                      }`}
-                    >
-                      {a.name}
-                    </span>
-                  );
-                })}
-              </div>
+              <PhoneRing
+                active={active}
+                involved={involved}
+                edges={edges}
+                curStep={curStep}
+                curFrom={curFrom}
+                gating={gating}
+                hubActive={hubActive}
+                done={done}
+                reduce={reduce}
+                pkKey={`${ev}-${limit}-${cur}`}
+              />
 
               <Schedule s={sched} />
             </div>
 
-            <div className="glass-card flex flex-col rounded-2xl p-5 sm:p-6 lg:min-h-[36rem]">
+            <div className="glass-card flex h-[36rem] flex-col rounded-2xl p-5 sm:h-auto sm:p-6 lg:min-h-[36rem]">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Activity</span>
                 <span className="flex items-center gap-2 font-mono text-[11px] text-muted">
@@ -1101,11 +1336,21 @@ export default function AgentChain() {
                 <p className="mt-1 text-[14px] leading-snug">{e.trigger}</p>
               </div>
 
-              <ol aria-live="polite" className="mt-4 space-y-3">
+              <ol
+                ref={logRef}
+                onTouchStart={() => {
+                  stickRef.current = false;
+                }}
+                onWheel={() => {
+                  stickRef.current = false;
+                }}
+                aria-live="polite"
+                className="relative -mr-2 mt-4 min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pr-2 sm:mr-0 sm:flex-none sm:overflow-visible sm:pr-0"
+              >
                 {steps.slice(0, shown).map((s, i) => {
                   const passed = i < cur || done;
                   return (
-                    <li key={`${ev}-${limit}-${i}`} className="grid grid-cols-[5.5rem_1fr] gap-3">
+                    <li key={`${ev}-${limit}-${i}`} className="grid grid-cols-[4.25rem_1fr] gap-3 sm:grid-cols-[5.5rem_1fr]">
                       <span className="pt-[3px] font-mono text-[11px] text-muted">{s.time}</span>
                       <div>
                         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
@@ -1160,7 +1405,7 @@ export default function AgentChain() {
 
               <div
                 className={`mt-auto pt-5 transition-all duration-500 ${
-                  done ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+                  done ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0 max-sm:hidden"
                 }`}
               >
                 <div className="rounded-xl border border-[color:var(--line)] bg-white/70 p-4">
