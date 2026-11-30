@@ -207,7 +207,7 @@ function Strip({ c }: { c: Cust }) {
   const weekly = c.seg === "regular" || c.seg === "slipping";
   return (
     <svg viewBox={`0 0 ${SW} ${SH}`} className="h-auto w-full" aria-hidden="true">
-      <line x1={8} x2={SW - 8} y1={24} y2={24} stroke="var(--line)" />
+      <line suppressHydrationWarning x1={8} x2={SW - 8} y1={24} y2={24} stroke="var(--line)" />
       {weekly
         ? Array.from({ length: 52 }, (_, w) => {
             if (c.visits === 26 && w % 2) return null;
@@ -216,7 +216,7 @@ function Strip({ c }: { c: Cust }) {
             if (c.name === "Maria") filled = ![47, 49, 50].includes(w);
             else if (c.seg === "slipping") filled = w < 30 || w % 5 === 0;
             return (
-              <circle
+              <circle suppressHydrationWarning
                 key={w}
                 cx={x(((w + 0.5) * 12) / 52)}
                 cy={24}
@@ -228,10 +228,10 @@ function Strip({ c }: { c: Cust }) {
             );
           })
         : c.months.map((m) => (
-            <circle key={m} cx={x(m + 0.5)} cy={24} r={Math.min(18, 5 + c.avg / 110)} fill="var(--live)" fillOpacity={0.25} stroke="var(--accent)" strokeWidth={1.5} />
+            <circle suppressHydrationWarning key={m} cx={x(m + 0.5)} cy={24} r={Math.min(18, 5 + c.avg / 110)} fill="var(--live)" fillOpacity={0.25} stroke="var(--accent)" strokeWidth={1.5} />
           ))}
       {"JFMAMJJASOND".split("").map((m, i) => (
-        <text key={i} x={x(i + 0.5)} y={SH - 4} textAnchor="middle" fontSize="10" className="font-mono" fill="var(--muted)">
+        <text suppressHydrationWarning key={i} x={x(i + 0.5)} y={SH - 4} textAnchor="middle" fontSize="10" className="font-mono" fill="var(--muted)">
           {m}
         </text>
       ))}
@@ -493,35 +493,35 @@ export function CustomerMap() {
             </defs>
 
             {[1, 4, 12, 26, 52].map((v, i) => (
-              <g key={v}>
-                <line x1={xs(v)} x2={xs(v)} y1={T} y2={H - B} stroke="var(--line)" strokeDasharray="2 4" />
-                <text x={xs(v)} y={H - B + 18} textAnchor="middle" fontSize="10" className="font-mono" fill="var(--muted)">
+              <g suppressHydrationWarning key={v}>
+                <line suppressHydrationWarning x1={xs(v)} x2={xs(v)} y1={T} y2={H - B} stroke="var(--line)" strokeDasharray="2 4" />
+                <text suppressHydrationWarning x={xs(v)} y={H - B + 18} textAnchor="middle" fontSize="10" className="font-mono" fill="var(--muted)">
                   {["Once a year", "Quarterly", "Monthly", "Every 2 wks", "Weekly"][i]}
                 </text>
               </g>
             ))}
             {[50, 100, 250, 500, 1000, 2000].map((a) => (
-              <g key={a}>
-                <line x1={L} x2={W - R} y1={ys(a)} y2={ys(a)} stroke="var(--line)" strokeDasharray="2 4" />
-                <text x={L - 8} y={ys(a) + 3} textAnchor="end" fontSize="10" className="font-mono" fill="var(--muted)">
+              <g suppressHydrationWarning key={a}>
+                <line suppressHydrationWarning x1={L} x2={W - R} y1={ys(a)} y2={ys(a)} stroke="var(--line)" strokeDasharray="2 4" />
+                <text suppressHydrationWarning x={L - 8} y={ys(a) + 3} textAnchor="end" fontSize="10" className="font-mono" fill="var(--muted)">
                   {a >= 1000 ? `$${a / 1000}k` : `$${a}`}
                 </text>
               </g>
             ))}
-            <text x={L} y={H - 6} fontSize="10" className="font-mono" fill={watching ? "var(--accent)" : "var(--muted)"}>
+            <text suppressHydrationWarning x={L} y={H - 6} fontSize="10" className="font-mono" fill={watching ? "var(--accent)" : "var(--muted)"}>
               {watching ? "HOW OFTEN THEY'VE BOUGHT LATELY →" : "HOW OFTEN THEY BUY →"}
             </text>
-            <text x={14} y={T + 4} fontSize="10" className="font-mono" fill="var(--muted)" transform={`rotate(-90 14 ${T + 4})`} textAnchor="end">
+            <text suppressHydrationWarning x={14} y={T + 4} fontSize="10" className="font-mono" fill="var(--muted)" transform={`rotate(-90 14 ${T + 4})`} textAnchor="end">
               JOB SIZE →
             </text>
 
-            <g style={{ opacity: settled, transition: "opacity .8s ease" }}>
+            <g suppressHydrationWarning style={{ opacity: settled, transition: "opacity .8s ease" }}>
               {zones.map((z) => {
                 const dim = (focus && focus !== z.s) || month !== null || ask !== null;
                 return (
-                  <g key={z.s} style={{ opacity: watching ? 0.35 : dim ? 0.25 : 1, transition: "opacity .4s ease" }}>
-                    <ellipse cx={z.cx} cy={z.cy} rx={z.rx} ry={z.ry} fill={SEGS[z.s].color} fillOpacity={0.07} stroke={SEGS[z.s].color} strokeOpacity={0.35} strokeDasharray="3 5" />
-                    <text
+                  <g suppressHydrationWarning key={z.s} style={{ opacity: watching ? 0.35 : dim ? 0.25 : 1, transition: "opacity .4s ease" }}>
+                    <ellipse suppressHydrationWarning cx={z.cx} cy={z.cy} rx={z.rx} ry={z.ry} fill={SEGS[z.s].color} fillOpacity={0.07} stroke={SEGS[z.s].color} strokeOpacity={0.35} strokeDasharray="3 5" />
+                    <text suppressHydrationWarning
                       x={Math.min(W - R - 6, Math.max(L + 6, z.cx))}
                       y={Math.max(T + 12, z.cy - z.ry - 6)}
                       textAnchor="middle"
@@ -536,9 +536,9 @@ export function CustomerMap() {
               })}
             </g>
 
-            <g style={{ opacity: calm ? settled : 0, transition: "opacity .6s ease" }} pointerEvents="none">
-              <path id="same-value-arc" d={arc} fill="none" stroke="var(--accent)" strokeOpacity={0.45} strokeWidth={1.2} strokeDasharray="4 5" />
-              <text fontSize="11" fill="var(--accent)" dy={-6}>
+            <g suppressHydrationWarning style={{ opacity: calm ? settled : 0, transition: "opacity .6s ease" }} pointerEvents="none">
+              <path suppressHydrationWarning id="same-value-arc" d={arc} fill="none" stroke="var(--accent)" strokeOpacity={0.45} strokeWidth={1.2} strokeDasharray="4 5" />
+              <text suppressHydrationWarning fontSize="11" fill="var(--accent)" dy={-6}>
                 <textPath href="#same-value-arc" startOffset="50%" textAnchor="middle">
                   Same value · opposite habits
                 </textPath>
@@ -546,13 +546,13 @@ export function CustomerMap() {
             </g>
 
             {calm && settled === 1 && (
-              <g pointerEvents="none">
-                <line x1={sp.x} x2={sp.x} y1={sp.y} y2={H - B} stroke="var(--foreground)" strokeOpacity={0.3} strokeDasharray="3 3" />
-                <line x1={L} x2={sp.x} y1={sp.y} y2={sp.y} stroke="var(--foreground)" strokeOpacity={0.3} strokeDasharray="3 3" />
-                <text x={sp.x} y={H - B - 6} textAnchor="middle" fontSize="10" className="font-mono" fill="var(--foreground)">
+              <g suppressHydrationWarning pointerEvents="none">
+                <line suppressHydrationWarning x1={sp.x} x2={sp.x} y1={sp.y} y2={H - B} stroke="var(--foreground)" strokeOpacity={0.3} strokeDasharray="3 3" />
+                <line suppressHydrationWarning x1={L} x2={sp.x} y1={sp.y} y2={sp.y} stroke="var(--foreground)" strokeOpacity={0.3} strokeDasharray="3 3" />
+                <text suppressHydrationWarning x={sp.x} y={H - B - 6} textAnchor="middle" fontSize="10" className="font-mono" fill="var(--foreground)">
                   {freqLabel(sel.visits)}
                 </text>
-                <text x={L + 6} y={sp.y - 5} fontSize="10" className="font-mono" fill="var(--foreground)">
+                <text suppressHydrationWarning x={L + 6} y={sp.y - 5} fontSize="10" className="font-mono" fill="var(--foreground)">
                   {money(sel.avg)} a job
                 </text>
               </g>
@@ -575,7 +575,7 @@ export function CustomerMap() {
               const color = !sorted ? GRAY : glow ? "var(--live)" : SEGS[c.seg].color;
               const r = radius(c) + (glow ? 1 : 0) + (hover === c.id ? 1.5 : 0);
               return (
-                <g
+                <g suppressHydrationWarning
                   key={c.id}
                   style={{
                     opacity: seen && shown ? 1 : 0,
@@ -584,15 +584,15 @@ export function CustomerMap() {
                   }}
                 >
                   {c.seg === "slipping" && introDone && calm && (
-                    <circle className="map-pulse" cx={cx} cy={cy} r={radius(c) + 3.5} fill="none" stroke="#c9a46a" strokeWidth={1.2} pointerEvents="none" />
+                    <circle suppressHydrationWarning className="map-pulse" cx={cx} cy={cy} r={radius(c) + 3.5} fill="none" stroke="#c9a46a" strokeWidth={1.2} pointerEvents="none" />
                   )}
                   {glow && (
-                    <circle key={`ring-${month}-${watch}`} className="map-ring" cx={cx} cy={cy} r={radius(c) + 1} fill="none" stroke="#19c2b5" strokeWidth={1.5} pointerEvents="none" />
+                    <circle suppressHydrationWarning key={`ring-${month}-${watch}`} className="map-ring" cx={cx} cy={cy} r={radius(c) + 1} fill="none" stroke="#19c2b5" strokeWidth={1.5} pointerEvents="none" />
                   )}
                   {ask && answers[ask].ids.has(c.id) && (
-                    <circle cx={cx} cy={cy} r={radius(c) + 3} fill="none" stroke={answers[ask].tone === "warn" ? "#c9a46a" : "#0b7a76"} strokeWidth={1.3} pointerEvents="none" />
+                    <circle suppressHydrationWarning cx={cx} cy={cy} r={radius(c) + 3} fill="none" stroke={answers[ask].tone === "warn" ? "#c9a46a" : "#0b7a76"} strokeWidth={1.3} pointerEvents="none" />
                   )}
-                  <circle
+                  <circle suppressHydrationWarning
                     cx={cx}
                     cy={cy}
                     r={r}
@@ -612,10 +612,10 @@ export function CustomerMap() {
                     }}
                   />
                   {selected === c.id && (calm || watching) && (
-                    <circle cx={cx} cy={cy} r={radius(c) + 5} fill="none" stroke="var(--foreground)" strokeWidth={1.5} pointerEvents="none" />
+                    <circle suppressHydrationWarning cx={cx} cy={cy} r={radius(c) + 5} fill="none" stroke="var(--foreground)" strokeWidth={1.5} pointerEvents="none" />
                   )}
                   {named && (
-                    <text
+                    <text suppressHydrationWarning
                       x={cx + (c.name === "Maria" ? -radius(c) - 8 : radius(c) + 8)}
                       y={cy + 4}
                       textAnchor={c.name === "Maria" ? "end" : "start"}
@@ -633,10 +633,10 @@ export function CustomerMap() {
             })}
 
             {sorted && !introDone && (
-              <g className="map-scan" pointerEvents="none">
-                <rect x={L - 14} y={T} width={28} height={H - T - B} fill="url(#map-scan-glow)" />
-                <line x1={L} x2={L} y1={T} y2={H - B} stroke="#19c2b5" strokeWidth={1.5} />
-                <text x={L + 6} y={T + 10} fontSize="10" className="font-mono" fill="#0e9c93">AI SORTING</text>
+              <g suppressHydrationWarning className="map-scan" pointerEvents="none">
+                <rect suppressHydrationWarning x={L - 14} y={T} width={28} height={H - T - B} fill="url(#map-scan-glow)" />
+                <line suppressHydrationWarning x1={L} x2={L} y1={T} y2={H - B} stroke="#19c2b5" strokeWidth={1.5} />
+                <text suppressHydrationWarning x={L + 6} y={T + 10} fontSize="10" className="font-mono" fill="#0e9c93">AI SORTING</text>
               </g>
             )}
 
@@ -647,9 +647,9 @@ export function CustomerMap() {
               const left = x + w + 16 > W - R;
               const bx = left ? x - radius(hv) - 8 - w : x + radius(hv) + 8;
               return (
-                <g pointerEvents="none">
-                  <rect x={bx} y={y - 12} width={w} height={22} rx={5} fill="white" stroke="var(--line)" />
-                  <text x={bx + 8} y={y + 3} fontSize="11" fill="var(--foreground)">{label}</text>
+                <g suppressHydrationWarning pointerEvents="none">
+                  <rect suppressHydrationWarning x={bx} y={y - 12} width={w} height={22} rx={5} fill="white" stroke="var(--line)" />
+                  <text suppressHydrationWarning x={bx + 8} y={y + 3} fontSize="11" fill="var(--foreground)">{label}</text>
                 </g>
               );
             })()}
