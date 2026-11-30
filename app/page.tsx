@@ -29,7 +29,7 @@ const services = [
     n: "02",
     title: "AI agents",
     body: "AI that handles the follow-through: chasing late invoices, checking in with quiet customers, preparing reports. It shows you everything first. Nothing goes out without your OK.",
-    href: "/#services",
+    href: "/services/ai-agents",
   },
   {
     n: "03",
