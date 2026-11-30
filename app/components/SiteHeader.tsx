@@ -9,7 +9,7 @@ const buttonClass =
 const services = [
   { title: "AI business intelligence", body: "Answers, insights and forecasts from your own numbers.", href: "/services/ai-business-intelligence" },
   { title: "AI agents", body: "A team that works around the clock, so yours doesn't have to.", href: "/services/ai-agents" },
-  { title: "AI automation", body: "Fewer mistakes, faster handoffs, and numbers you can trust.", href: "/#services" },
+  { title: "AI automation", body: "Fewer mistakes, faster handoffs, and numbers you can trust.", href: "/services/ai-automation" },
 ];
 
 const links = [

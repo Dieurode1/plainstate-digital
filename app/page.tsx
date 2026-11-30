@@ -35,7 +35,7 @@ const services = [
     n: "03",
     title: "AI automation",
     body: "The repetitive work between your apps, handled in the background, so your team gets hours back for the work only people can do.",
-    href: "/#services",
+    href: "/services/ai-automation",
   },
 ];
 
