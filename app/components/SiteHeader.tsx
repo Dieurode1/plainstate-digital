@@ -59,6 +59,9 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+          <Link href="/" className={navLink}>
+            Home
+          </Link>
           <div ref={ddRef} className="relative" onMouseEnter={openNow} onMouseLeave={closeSoon}>
             <button
               type="button"
@@ -112,6 +115,9 @@ export function SiteHeader() {
 
         {open && (
           <div id="mobile-menu" className="glass-card absolute inset-x-0 top-full z-30 mt-3 p-5 md:hidden">
+            <Link href="/" onClick={() => setOpen(false)} className="mb-3 block border-b border-line pb-3 text-[16px] text-foreground">
+              Home
+            </Link>
             <p className="eyebrow">Services</p>
             <ul className="mt-2 space-y-1 border-b border-line pb-3">
               {services.map((s) => (
