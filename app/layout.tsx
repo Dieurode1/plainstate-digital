@@ -16,9 +16,19 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.plainstatedigital.com"),
   title: "Plainstate Digital | AI business intelligence",
   description:
-    "AI agents and automation that help South Florida businesses understand their numbers and make better decisions.",
+    "AI that keeps an eye on your cash, sales and customers, explains what changed and handles the follow-up. Built on your own numbers, for South Florida businesses.",
+  applicationName: "Plainstate Digital",
+  openGraph: {
+    type: "website",
+    siteName: "Plainstate Digital",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
