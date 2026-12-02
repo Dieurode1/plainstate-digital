@@ -40,10 +40,10 @@ export function SiteFooter() {
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <p className="eyebrow">{col.title}</p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-0.5">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-[14px] text-muted transition hover:text-foreground">
+                    <Link href={link.href} className="inline-block py-1.5 text-[14px] text-muted transition hover:text-foreground">
                       {link.label}
                     </Link>
                   </li>
@@ -57,7 +57,7 @@ export function SiteFooter() {
           <p className="eyebrow">Contact</p>
           <ul className="mt-4 space-y-2.5 text-[14px] leading-relaxed text-muted">
             <li>
-              <a href="mailto:dtassy@plainstatedigital.com" className="transition hover:text-foreground">
+              <a href="mailto:dtassy@plainstatedigital.com" className="inline-block py-1 transition hover:text-foreground">
                 dtassy@plainstatedigital.com
               </a>
             </li>
@@ -74,7 +74,7 @@ export function SiteFooter() {
         <p className="font-mono text-[11px] text-muted">© 2026 Plainstate Digital</p>
         <a
           href="#"
-          className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted transition hover:text-foreground"
+          className="inline-block py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted transition hover:text-foreground"
         >
           Back to top ↑
         </a>

@@ -313,7 +313,7 @@ export function HeroVisual() {
                 className={`brief-line flex gap-3 border-t border-line pt-3 ${lineOn[i] ? "is-on" : ""}`}
               >
                 <span
-                  className={`mt-0.5 flex w-24 shrink-0 justify-center rounded px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
+                  className={`mt-0.5 flex w-[6.5rem] shrink-0 self-start justify-center whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
                     tag === "Needs your OK" ? "bg-accent text-white" : "bg-accent-tint/60 text-accent"
                   }`}
                 >

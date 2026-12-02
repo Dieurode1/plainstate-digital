@@ -31,6 +31,22 @@ function forecastFor(paid: boolean, delay: boolean) {
   });
 }
 
+// On phones, chart text is drawn larger so it stays readable when the chart shrinks to fit the screen
+function usePhoneScale(k: number) {
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const on = () => setScale(mq.matches ? k : 1);
+    const t = setTimeout(on, 0);
+    mq.addEventListener("change", on);
+    return () => {
+      clearTimeout(t);
+      mq.removeEventListener("change", on);
+    };
+  }, [k]);
+  return scale;
+}
+
 function linePath(vals: number[], from: number, to: number) {
   const pts: string[] = [];
   for (let i = from; i <= to; i++) pts.push(`${i === from ? "M" : "L"} ${x(i).toFixed(1)} ${y(vals[i]).toFixed(1)}`);
@@ -92,6 +108,8 @@ export function ItNotices() {
   const shownRef = useRef(false);
   const valsRef = useRef(BASE);
   const [alerted, setAlerted] = useState(false);
+  const ts = usePhoneScale(1.7);
+  const phone = ts > 1;
   const [paid, setPaid] = useState(false);
   const [delay, setDelay] = useState(false);
   const [vals, setVals] = useState(BASE);
@@ -242,14 +260,14 @@ export function ItNotices() {
             {[50, 30].map((v) => (
               <g key={v}>
                 <line x1={X0} x2={X1} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeWidth={1} />
-                <text x={X0 - 10} y={y(v) + 3} textAnchor="end" className="font-mono" fontSize="10" fill="var(--muted)">
+                <text x={X0 - (phone ? 6 : 10)} y={y(v) + 3} textAnchor="end" className="font-mono" fontSize={10 * ts} fill="var(--muted)">
                   ${v}k
                 </text>
               </g>
             ))}
 
             <line x1={X0} x2={X1} y1={yPay} y2={yPay} stroke="#c9a46a" strokeWidth={1.2} strokeDasharray="5 5" />
-            <text x={X0 + 2} y={yPay - 7} className="font-mono" fontSize="10" fill="#7a5a1e">
+            <text x={X0 + 2} y={yPay - 7} className="font-mono" fontSize={10 * ts} fill="#7a5a1e">
               PAYROLL · $22,600
             </text>
 
@@ -262,15 +280,15 @@ export function ItNotices() {
             <g style={fadeAt(0.34)}>
               <line x1={x(TODAY)} x2={x(TODAY)} y1={Y1 - 10} y2={Y0} stroke="var(--live)" strokeWidth={1} strokeDasharray="3 4" />
               <circle cx={x(TODAY)} cy={y(vals[TODAY])} r={4.5} fill="var(--live)" />
-              <text x={x(TODAY)} y={Y1 - 18} textAnchor="middle" className="font-mono" fontSize="10" fill="var(--accent)">
-                AI NOTICED · TODAY
+              <text x={x(TODAY)} y={Y1 - 18} textAnchor="middle" className="font-mono" fontSize={10 * ts} fill="var(--accent)">
+                {phone ? "AI NOTICED" : "AI NOTICED · TODAY"}
               </text>
             </g>
 
             <g style={fadeAt(0.72)}>
               <line x1={x(CHECK)} x2={x(CHECK)} y1={Y1 - 10} y2={Y0} stroke="var(--muted)" strokeOpacity={0.5} strokeWidth={1} strokeDasharray="3 4" />
-              <text x={x(CHECK)} y={Y1 - 18} textAnchor="middle" className="font-mono" fontSize="10" fill="var(--muted)">
-                WHEN YOU&apos;D USUALLY CHECK
+              <text x={x(CHECK)} y={Y1 - 18} textAnchor="middle" className="font-mono" fontSize={10 * ts} fill="var(--muted)">
+                {phone ? "YOU\u2019D CHECK" : "WHEN YOU\u2019D USUALLY CHECK"}
               </text>
               {dipping && (
                 <>
@@ -293,7 +311,7 @@ export function ItNotices() {
               { i: CHECK, t: "+4 WKS" },
               { i: BASE.length - 1, t: "+7 WKS" },
             ].map((l) => (
-              <text key={l.t} x={x(l.i)} y={H - 18} textAnchor="middle" className="font-mono" fontSize="10" fill="var(--muted)">
+              <text key={l.t} x={phone ? Math.min(x(l.i), W - 32) : x(l.i)} y={H - 18} textAnchor="middle" className="font-mono" fontSize={10 * ts} fill="var(--muted)">
                 {l.t}
               </text>
             ))}
