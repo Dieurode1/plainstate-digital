@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter_Tight, DM_Mono } from "next/font/google";
 import "./globals.css";
 import { ScrollToTop } from "./components/ScrollToTop";
+import GuidesLoader from "./components/GuidesLoader";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -41,6 +42,7 @@ export default function RootLayout({
       <body className={`${interTight.variable} ${dmMono.variable} antialiased`}>
         <ScrollToTop />
         {children}
+        <GuidesLoader />
       </body>
     </html>
   );
