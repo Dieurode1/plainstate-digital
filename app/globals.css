@@ -191,3 +191,11 @@ html { scroll-behavior: smooth; }
   100% { transform: translateY(42px); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .drop-packet { animation: none; opacity: 0; } }
+
+/* Header logo: a soft aqua pulse, like the live dots in the demos */
+.brand-dot { animation: brand-pulse 2.4s ease-out infinite; }
+@keyframes brand-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(25, 194, 181, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(25, 194, 181, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .brand-dot { animation: none; } }

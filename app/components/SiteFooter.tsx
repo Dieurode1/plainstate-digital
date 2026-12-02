@@ -24,7 +24,11 @@ export function SiteFooter() {
     <footer className="mx-auto max-w-6xl px-6 border-t border-line pb-10 pt-14">
       <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
         <div>
-          <p className="text-[15px] font-medium tracking-tight text-foreground">plainstate digital</p>
+          <p className="flex items-center gap-2.5" aria-label="Plainstate Digital">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-live" />
+            <span className="text-[16px] font-medium leading-none tracking-tight text-foreground">plainstate</span>
+            <span className="mt-0.5 font-mono text-[10.5px] uppercase leading-none tracking-[0.2em] text-muted">digital</span>
+          </p>
           <p className="mt-2 max-w-[260px] text-[14px] leading-relaxed text-muted">
             AI business intelligence for South Florida businesses.
           </p>

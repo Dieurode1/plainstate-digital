@@ -54,8 +54,10 @@ export function SiteHeader() {
   return (
     <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
       <div className="relative flex w-full items-center justify-between gap-6">
-        <Link href="/" className="text-[15px] font-medium tracking-tight">
-          plainstate digital
+        <Link href="/" aria-label="Plainstate Digital home" className="flex items-center gap-2.5">
+          <span aria-hidden="true" className="brand-dot h-2 w-2 shrink-0 rounded-full bg-live" />
+          <span className="text-[17px] font-medium leading-none tracking-tight text-foreground">plainstate</span>
+          <span className="mt-0.5 font-mono text-[10.5px] uppercase leading-none tracking-[0.2em] text-muted">digital</span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
