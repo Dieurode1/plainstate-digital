@@ -185,7 +185,7 @@ export default function Home() {
       <div className="relative left-1/2 w-screen -translate-x-1/2 bg-sand py-4">
         <Reveal>
         <section id="how-it-works" className="mx-auto max-w-6xl px-6 py-24">
-          <SectionHeading eyebrow="How it works" title="From first call to working AI." />
+          <SectionHeading eyebrow="How it works" title="Four steps, starting with a free call." />
           <div className="grid gap-8 md:grid-cols-4">
             {steps.map((s) => (
               <div key={s.n} className="border-t border-line pt-6">
@@ -195,6 +195,9 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <Link href="/how-it-works" className="mt-10 inline-block text-sm font-medium text-accent hover:underline">
+            See the full process →
+          </Link>
         </section>
       </Reveal>
       </div>

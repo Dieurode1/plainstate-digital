@@ -13,7 +13,7 @@ const services = [
 ];
 
 const links = [
-  { label: "How it works", href: "/#how-it-works" },
+  { label: "How it works", href: "/how-it-works" },
   { label: "Contact", href: "/contact" },
 ];
 
