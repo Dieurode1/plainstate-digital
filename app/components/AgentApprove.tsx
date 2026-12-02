@@ -79,8 +79,8 @@ export function AgentApprove() {
           It does the busywork. <span className="text-accent">You make the call.</span>
         </h2>
         <p className="mt-5 text-[17px] leading-relaxed text-muted">
-          AI agents handle the follow-ups, reminders and reports you keep putting off. Nothing goes out until
-          you say so, and everything is logged.
+          AI agents handle the follow-ups, reminders and reports you keep putting off. You set the limits.
+          Anything over them comes to you first, and everything is logged.
         </p>
         <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
           Try it: preview a draft, change the tone, approve →

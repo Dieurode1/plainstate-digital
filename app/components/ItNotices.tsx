@@ -226,8 +226,7 @@ export function ItNotices() {
         </h2>
         <p className="mt-5 text-[17px] leading-relaxed text-muted">
           AI watches your numbers every day, not once a month. When something starts to drift, you
-          hear about it while there&apos;s still time to fix it, not after it&apos;s already hit your bank
-          account.
+          hear about it while there&apos;s still time to fix it.
         </p>
         <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
           Explore the chart, then try a what-if →

@@ -61,7 +61,7 @@ const YEAR_NOTES: Record<number, string> = {
   4: "May. New customers from the spring start booking regular visits.",
   6: "July. A handful of weekly customers start skipping visits. Easy to miss in a busy month.",
   9: "October. The AI flags Maria: 3 skipped visits in 5 weeks.",
-  11: "December. Her yearly total still says regular. Her recent pace says she's slipping, along with 26 others. Caught early, a phone call keeps most of them.",
+  11: "December. Her yearly total still says regular. Her recent pace says she's slipping, along with 14 others. Caught early, a phone call keeps most of them.",
 };
 const ASKS: { key: AskKey; q: string }[] = [
   { key: "risk", q: "Who's at risk this month?" },
@@ -90,24 +90,24 @@ function build(): Cust[] {
   let id = 2;
   const push = (seg: Seg, n: number, make: () => Omit<Cust, "id" | "name" | "seg" | "jx" | "jy">) => {
     for (let i = 0; i < n; i++) {
-      out.push({ id, name: `Customer #${1000 + id}`, seg, ...make(), jx: (r() - 0.5) * 16, jy: (r() - 0.5) * 16 });
+      out.push({ id, name: `Customer #${1000 + id}`, seg, ...make(), jx: (r() - 0.5) * (seg === "regular" ? 28 : 16), jy: (r() - 0.5) * 16 });
       id++;
     }
   };
   let newbies = 0;
-  push("regular", 95, () => {
+  push("regular", 40, () => {
     const visits = r() < 0.62 ? 52 : 26;
     const story: Story | undefined = visits === 26 && newbies < 6 ? { kind: "new", start: 3 + (newbies++ % 5) } : undefined;
     return { visits, avg: Math.round(between(45, 115)), months: all12, story };
   });
-  push("seasonal", 24, () => {
+  push("seasonal", 14, () => {
     const first = r() < 0.12 ? 0 : r() < 0.2 ? 1 : 2;
     const extra = r() < 0.5 ? [6] : [10];
     const months = Array.from(new Set([first, ...extra, ...(r() < 0.4 ? [8] : [])])).sort((a, b) => a - b);
     return { visits: months.length, avg: Math.round(between(600, 1800)), months };
   });
-  push("onetime", 65, () => ({ visits: 1, avg: Math.round(between(80, 480)), months: [Math.floor(r() * 12)] }));
-  push("slipping", 26, () => ({
+  push("onetime", 30, () => ({ visits: 1, avg: Math.round(between(80, 480)), months: [Math.floor(r() * 12)] }));
+  push("slipping", 14, () => ({
     visits: Math.round(between(8, 18)),
     avg: Math.round(between(50, 105)),
     months: all12,
@@ -125,7 +125,7 @@ const B = 50;
 const rd = (n: number) => Math.round(n * 100) / 100;
 const xs = (v: number) => rd(L + (Math.log10(Math.max(1, v)) / Math.log10(64)) * (W - L - R));
 const ys = (a: number) => rd(H - B - ((Math.log10(a) - Math.log10(40)) / (Math.log10(2600) - Math.log10(40))) * (H - T - B));
-const radius = (c: Cust) => rd(2 + Math.sqrt(c.visits * c.avg) / 12);
+const radius = (c: Cust) => rd(2 + Math.sqrt(c.visits * c.avg) / 15);
 const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 const value = (c: Cust) => c.visits * c.avg;
 const posOf = (c: Cust) => ({ x: xs(c.visits) + c.jx, y: ys(c.avg) + c.jy });
@@ -444,7 +444,7 @@ export function CustomerMap() {
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
-      <p className="eyebrow">One business. 212 customers.</p>
+      <p className="eyebrow">One business. 100 customers.</p>
       <h2 className="mt-4 max-w-3xl text-[32px] font-light leading-[1.1] tracking-tight text-foreground sm:text-[40px]">
         Same value. <span className="text-accent">Completely different customers.</span>
       </h2>
@@ -501,7 +501,7 @@ export function CustomerMap() {
             viewBox={`0 0 ${W} ${H}`}
             className="mt-3 h-auto w-full"
             role="img"
-            aria-label="Sample chart of 212 customers by how often they buy and how big their jobs are"
+            aria-label="Sample chart of 100 customers by how often they buy and how big their jobs are"
             onMouseLeave={() => setHover(null)}
           >
             <defs>
@@ -570,10 +570,10 @@ export function CustomerMap() {
               <g pointerEvents="none">
                 <line x1={sp.x} x2={sp.x} y1={sp.y} y2={H - B} stroke="var(--foreground)" strokeOpacity={0.3} strokeDasharray="3 3" />
                 <line x1={L} x2={sp.x} y1={sp.y} y2={sp.y} stroke="var(--foreground)" strokeOpacity={0.3} strokeDasharray="3 3" />
-                <text x={sp.x} y={H - B - 6} textAnchor="middle" display={phone ? "none" : undefined} fontSize={f(10)} className="font-mono" fill="var(--foreground)">
+                <text x={sp.x} y={H - B - 6} textAnchor="middle" display="none" fontSize={f(10)} className="font-mono" fill="var(--foreground)">
                   {freqLabel(sel.visits)}
                 </text>
-                <text x={L + 6} y={sp.y - 5} fontSize={f(10)} className="font-mono" fill="var(--foreground)">
+                <text x={L + 6} y={sp.y - 5} fontSize={f(10)} className="font-mono" fill="var(--foreground)" stroke="#ffffff" strokeWidth={4} strokeLinejoin="round" paintOrder="stroke">
                   {money(sel.avg)} a job
                 </text>
               </g>
@@ -642,6 +642,7 @@ export function CustomerMap() {
                       textAnchor={c.name === "Maria" ? "end" : "start"}
                       fontSize={f(12)}
                       fill="var(--foreground)"
+                      stroke="#ffffff" strokeWidth={4} strokeLinejoin="round" paintOrder="stroke"
                       pointerEvents="none"
                       style={{ opacity: settled, transition: "opacity .6s ease" }}
                     >

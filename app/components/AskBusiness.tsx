@@ -23,7 +23,7 @@ const questions: Question[] = [
   {
     tag: "What happened",
     q: "How did last month actually go?",
-    steps: ["Read sales, invoices, and bank activity", "Compared to September and last October", "Set aside one-time items"],
+    steps: ["Read sales, invoices and bank activity", "Compared to September and last October", "Set aside one-time items"],
     answer:
       "Revenue was $51,900, up 6% from September. Profit margin slipped from 22% to 19%, mostly from higher shipping costs. Worth a look before it becomes a habit.",
     sources: ["Point of sale", "Invoices", "Bank"],

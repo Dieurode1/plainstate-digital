@@ -13,7 +13,7 @@ const content: ServiceContent = {
   title: "Your business is full of patterns.",
   titleAccent: "AI finds them for you.",
   intro:
-    "It sorts every customer by value and habit, spots trends while there's still time to act, tells you what's coming next, and answers your questions in plain English.",
+    "It sorts every customer by value and habit, spots trends while there's still time to act, tells you what's coming next and answers your questions in plain English.",
   outcomes: [
     {
       title: "Know who your customers really are",

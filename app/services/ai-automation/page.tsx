@@ -11,7 +11,7 @@ const content: ServiceContent = {
   eyebrow: "AI automation",
   title: "Fewer mistakes, faster handoffs,",
   titleAccent: "and numbers you can trust.",
-  intro: "Every department already has its own system. AI automation gets them talking: it reads the files, matches the records, agrees on what each number means and catches mistakes before they spread. Everything lands in one central place your reports, your team and your other AI can rely on.",
+  intro: "Every department already has its own system. AI automation gets them talking: it reads the files, matches the records, agrees on what each number means and catches mistakes before they spread. Everything lands in one central place your reports, your team and your AI tools can rely on.",
   outcomes: [
     {
       title: "Enter it once",

@@ -16,7 +16,7 @@ const steps = [
   {
     n: "03",
     title: "A 30-minute call.",
-    body: "Then a clear picture of where AI fits in your business: the decisions it can sharpen, the work it can take on, and what it's worth to you.",
+    body: "Then a clear picture of where AI fits in your business: the decisions it can sharpen, the work it can take on and what it's worth to you.",
   },
 ];
 

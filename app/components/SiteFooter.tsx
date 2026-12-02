@@ -13,7 +13,6 @@ const columns = [
     title: "Company",
     links: [
       { label: "How it works", href: "/how-it-works" },
-      { label: "Free review", href: "/contact" },
       { label: "Contact", href: "/contact" },
     ],
   },

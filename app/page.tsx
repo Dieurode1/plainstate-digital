@@ -22,25 +22,25 @@ const services = [
   {
     n: "01",
     title: "AI business intelligence",
-    body: "Ask your business anything in plain English. See where your cash, sales and customers are heading, and why, before it shows up in the bank.",
+    body: "Answers, insights and forecasts from your own numbers. See where cash, sales and customers are heading, and why, before it shows up in the bank.",
     href: "/services/ai-business-intelligence",
   },
   {
     n: "02",
     title: "AI agents",
-    body: "AI that handles the follow-through: chasing late invoices, checking in with quiet customers, preparing reports. It shows you everything first. Nothing goes out without your OK.",
+    body: "A team that works around the clock, so yours doesn't have to. Leads answered, invoices out, paperwork chased, and everyone kept in the loop when plans change.",
     href: "/services/ai-agents",
   },
   {
     n: "03",
     title: "AI automation",
-    body: "The repetitive work between your apps, handled in the background, so your team gets hours back for the work only people can do.",
+    body: "Fewer mistakes, faster handoffs, and numbers you can trust. Your systems agree on every customer and every total, so reports start from one version of the truth.",
     href: "/services/ai-automation",
   },
 ];
 
 const steps = [
-  { n: "01", title: "Review", body: "A free 30-minute call about how you run your numbers today. Afterward you get a clear picture of where AI fits in your business: the decisions it can sharpen, the work it can take on, and what it's worth to you." },
+  { n: "01", title: "Review", body: "A free 30-minute call about how you run your numbers today. You leave knowing where AI would help most and what it's worth to you." },
   { n: "02", title: "Plan", body: "If AI fits, we start with your biggest win, priced and scheduled before any work begins. Then we build on it." },
   { n: "03", title: "Build", body: "We set up your AI on your real numbers and agree on what each one means, so revenue is revenue everywhere. You see it working before it goes live." },
   { n: "04", title: "Support", body: "We keep it running, fix anything that breaks, and keep tuning it based on how your team actually uses it." },
@@ -54,7 +54,7 @@ const faqs = [
   { q: "What does it cost?", a: "It depends on what we build, so every project is scoped after the free review. You'll know the price before anything starts." },
   { q: "Who fixes it if something breaks?", a: "We do. We keep an eye on everything we build and fix problems as they come up." },
   { q: "Is the review really free?", a: "Yes. It's thirty minutes, and if there's nothing worth building, we'll tell you." },
-  { q: "What if the AI gets something wrong?", a: "Every answer shows where it came from, and nothing goes out or changes without your OK. If something looks off, we fix it." },
+  { q: "What if the AI gets something wrong?", a: "Every answer shows where it came from, and anything outside the limits you set comes to you first. If something looks off, we fix it." },
   { q: "Will this replace anyone on my team?", a: "No. It takes the repetitive work off their plate so they can spend more time on customers and growing the business." },
 ];
 
@@ -103,7 +103,7 @@ export default function Home() {
             <span className="text-accent">without digging.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            AI that keeps an eye on your cash, sales and customers, explains what changed, and handles the follow-up. You make every call.
+            AI that keeps an eye on your cash, sales and customers, explains what changed and handles the follow-up. The big decisions stay yours.
           </p>
           <div className="mt-8">
             <ReviewButton />

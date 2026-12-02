@@ -105,7 +105,7 @@ export function CostCalculator() {
       <div>
         <p className="eyebrow">It adds up</p>
         <h2 className="mt-4 text-[34px] font-light leading-[1.1] tracking-tight text-foreground sm:text-[46px]">
-          What is the busywork costing you? <span className="text-accent">Probably more than you think.</span>
+          What is the busywork costing you? <span className="text-accent">Put a number on it.</span>
         </h2>
         <p className="mt-5 text-[17px] leading-relaxed text-muted">
           Count the hours your team spends pulling reports, chasing invoices and copying numbers between apps.

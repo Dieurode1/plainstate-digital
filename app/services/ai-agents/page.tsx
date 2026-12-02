@@ -64,7 +64,7 @@ const content: ServiceContent = {
       body: "Every add-on gets a number and a signature, so there's nothing to argue about later.",
     },
     {
-      day: "Billing",
+      day: "Draws",
       time: "Billing",
       title: "Draws that go out clean",
       body: "Built from the logs and approved changes, and checked against the contract.",
@@ -80,7 +80,7 @@ const content: ServiceContent = {
   trust: [
     {
       title: "Built on how you work",
-      body: "They follow your prices, your contracts and the way you already run jobs, not generic guesses.",
+      body: "They follow your prices, your contracts and the way you already run jobs.",
     },
     {
       title: "Limits you choose",
@@ -124,7 +124,7 @@ const content: ServiceContent = {
     },
     {
       q: "What if an agent gets something wrong?",
-      a: "It works inside the limits you set, so a mistake stays small and easy to spot. Correct it once, and it learns from you.",
+      a: "It works inside the limits you set, so a mistake stays small and easy to spot. Correct it, and we update its rules so it doesn't happen again.",
     },
     {
       q: "Will my customers know it's AI?",
