@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 const teams = ["Just me", "2–10", "11–50", "51+"];
@@ -159,6 +160,13 @@ export function ContactForm() {
           </p>
         )}
       </div>
+
+      <p className="text-[13px] text-muted">
+        We only use this to reply to you.{" "}
+        <Link href="/privacy" className="underline underline-offset-4 transition hover:text-foreground">
+          Privacy
+        </Link>
+      </p>
     </form>
   );
 }

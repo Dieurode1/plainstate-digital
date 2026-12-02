@@ -14,6 +14,7 @@ const columns = [
     links: [
       { label: "How it works", href: "/how-it-works" },
       { label: "Contact", href: "/contact" },
+      { label: "Privacy", href: "/privacy" },
     ],
   },
 ];
