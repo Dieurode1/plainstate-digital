@@ -5,6 +5,7 @@ const SITE = "https://www.plainstatedigital.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "", priority: 1 },
+    { path: "/services/ai-readiness", priority: 0.9 },
     { path: "/services/ai-business-intelligence", priority: 0.9 },
     { path: "/services/ai-agents", priority: 0.9 },
     { path: "/services/ai-automation", priority: 0.9 },

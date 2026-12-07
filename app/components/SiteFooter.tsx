@@ -4,6 +4,7 @@ const columns = [
   {
     title: "Services",
     links: [
+      { label: "AI readiness", href: "/services/ai-readiness" },
       { label: "AI business intelligence", href: "/services/ai-business-intelligence" },
       { label: "AI agents", href: "/services/ai-agents" },
       { label: "AI automation", href: "/services/ai-automation" },

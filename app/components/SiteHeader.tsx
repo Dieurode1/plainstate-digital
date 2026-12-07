@@ -7,6 +7,7 @@ const buttonClass =
   "inline-block rounded-md bg-accent px-6 py-3 text-[15px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:opacity-90";
 
 const services = [
+  { title: "AI readiness", body: "Messy files and records, turned into data AI can use.", href: "/services/ai-readiness" },
   { title: "AI business intelligence", body: "Answers, insights and forecasts from your own numbers.", href: "/services/ai-business-intelligence" },
   { title: "AI agents", body: "A team that works around the clock, so yours doesn't have to.", href: "/services/ai-agents" },
   { title: "AI automation", body: "Fewer mistakes, faster handoffs, and numbers you can trust.", href: "/services/ai-automation" },

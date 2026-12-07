@@ -21,18 +21,24 @@ const checklist = [
 const services = [
   {
     n: "01",
+    title: "AI readiness",
+    body: "Messy files and records, turned into data AI can use. Duplicates get merged, and the facts buried in emails, PDFs and spreadsheets get pulled into organized records tied to the right customer and job.",
+    href: "/services/ai-readiness",
+  },
+  {
+    n: "02",
     title: "AI business intelligence",
     body: "Answers, insights and forecasts from your own numbers. See where cash, sales and customers are heading, and why, before it shows up in the bank.",
     href: "/services/ai-business-intelligence",
   },
   {
-    n: "02",
+    n: "03",
     title: "AI agents",
     body: "A team that works around the clock, so yours doesn't have to. Leads answered, invoices out, paperwork chased, and everyone kept in the loop when plans change.",
     href: "/services/ai-agents",
   },
   {
-    n: "03",
+    n: "04",
     title: "AI automation",
     body: "Fewer mistakes, faster handoffs, and numbers you can trust. Your systems agree on every customer and every total, so reports start from one version of the truth.",
     href: "/services/ai-automation",
@@ -51,6 +57,7 @@ const faqs = [
   { q: "How is this different from the AI chatbots I already use?", a: "Those know the internet. This knows your business. It works from your own numbers, uses your definitions, and shows where every answer came from." },
   { q: "Do I need to be technical?", a: "No. If you can ask a question in an email, you can use what we build. We handle the setup and the upkeep." },
   { q: "Will it work with the software I already use?", a: "Usually, yes. Most accounting, sales and payment tools can be connected, and we'll check yours on the review call." },
+  { q: "What if our data is a mess?", a: "That's normal, and it's where we start. We clean up and organize what you have before anything gets built, so the AI works from records it can trust." },
   { q: "What does it cost?", a: "It depends on what we build, so every project is scoped after the free review. You'll know the price before anything starts." },
   { q: "Who fixes it if something breaks?", a: "We do. We keep an eye on everything we build and fix problems as they come up." },
   { q: "Is the review really free?", a: "Yes. It's thirty minutes, and if there's nothing worth building, we'll tell you." },
@@ -148,9 +155,9 @@ export default function Home() {
 
       <Reveal>
         <section id="services" className="mx-auto max-w-6xl px-6 py-24">
-          <SectionHeading eyebrow="What we do" title="Three ways AI fits into your business." />
+          <SectionHeading eyebrow="What we do" title="Four ways AI fits into your business." />
           <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">Not another dashboard to check. AI built on your own numbers, around how you run your business.</p>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
               <div key={s.n} className="glass-card flex flex-col p-7">
                 <span className="font-mono text-xs text-accent">{s.n}</span>

@@ -7,7 +7,7 @@ import { Reveal } from "./Reveal";
 
 type Item = { title: string; body: string };
 type Day = { day: string; time: string; title: string; body: string };
-type Faq = { q: string; a: string };
+type Faq = { q: string; a: ReactNode };
 
 export type ServiceContent = {
   eyebrow: string;
@@ -15,8 +15,14 @@ export type ServiceContent = {
   titleAccent: string;
   intro: string;
   outcomes: Item[];
-  weekTitle: string;
-  week: Day[];
+  weekTitle?: string;
+  weekEyebrow?: string;
+  weekLabel?: string;
+  deliverablesTitle?: string;
+  deliverablesIntro?: string;
+  deliverablesLabel?: string;
+  deliverables?: Item[];
+  week?: Day[];
   trustTitle: string;
   trust: Item[];
   starts: Item[];
@@ -75,32 +81,67 @@ export function ServicePage({ c }: { c: ServiceContent }) {
 
       {c.story}
 
-      <Reveal>
-        <section className="mx-auto max-w-6xl px-6 py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">What a week looks like</p>
-              <h2 className="mt-4 text-[32px] font-light leading-[1.1] tracking-tight text-foreground sm:text-[40px]">
-                {c.weekTitle}
-              </h2>
+      {c.week && c.week.length > 0 && (
+        <Reveal>
+          <section className="mx-auto max-w-6xl px-6 py-16">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">{c.weekEyebrow ?? "What a week looks like"}</p>
+                <h2 className="mt-4 text-[32px] font-light leading-[1.1] tracking-tight text-foreground sm:text-[40px]">
+                  {c.weekTitle}
+                </h2>
+              </div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{c.weekLabel ?? "Sample week"}</p>
             </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Sample week</p>
-          </div>
-          <ol className="relative mt-10 grid gap-6 md:grid-cols-4 md:gap-5">
-            <span aria-hidden="true" className="absolute left-[7px] top-2 bottom-2 w-px bg-line md:left-0 md:right-0 md:top-[7px] md:bottom-auto md:h-px md:w-auto" />
-            {c.week.map((d) => (
-              <li key={d.day + d.title} className="relative pl-8 md:pl-0 md:pt-8">
-                <span aria-hidden="true" className="absolute left-0 top-1 h-[15px] w-[15px] rounded-full border-2 border-white bg-live shadow-[0_0_0_1px_var(--line)] md:top-0" />
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-                  {d.day} · {d.time}
-                </p>
-                <h3 className="mt-2 text-[17px] font-medium tracking-tight text-foreground">{d.title}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{d.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </Reveal>
+            <ol className="relative mt-10 grid gap-6 md:grid-cols-4 md:gap-5">
+              <span aria-hidden="true" className="absolute left-[7px] top-2 bottom-2 w-px bg-line md:left-0 md:right-0 md:top-[7px] md:bottom-auto md:h-px md:w-auto" />
+              {c.week.map((d) => (
+                <li key={d.day + d.title} className="relative pl-8 md:pl-0 md:pt-8">
+                  <span aria-hidden="true" className="absolute left-0 top-1 h-[15px] w-[15px] rounded-full border-2 border-white bg-live shadow-[0_0_0_1px_var(--line)] md:top-0" />
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                    {d.day} · {d.time}
+                  </p>
+                  <h3 className="mt-2 text-[17px] font-medium tracking-tight text-foreground">{d.title}</h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{d.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </Reveal>
+      )}
+
+      {c.deliverables && (
+        <Reveal>
+          <section className="mx-auto max-w-6xl px-6 py-16">
+            <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
+              <div>
+                <p className="eyebrow">What you get</p>
+                <h2 className="mt-4 text-[32px] font-light leading-[1.1] tracking-tight text-foreground sm:text-[40px]">
+                  {c.deliverablesTitle}
+                </h2>
+                {c.deliverablesIntro && <p className="mt-4 max-w-md text-[17px] leading-relaxed text-muted">{c.deliverablesIntro}</p>}
+              </div>
+              <div className="glass-card overflow-hidden">
+                <div className="flex items-center justify-between border-b border-line px-6 py-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">{c.deliverablesLabel ?? "Your report"}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{c.deliverables.length} parts</p>
+                </div>
+                <ol className="divide-y divide-line">
+                  {c.deliverables.map((d, i) => (
+                    <li key={d.title} className="flex gap-4 px-6 py-5">
+                      <span className="mt-0.5 font-mono text-[13px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+                      <div>
+                        <h3 className="text-[17px] font-medium tracking-tight text-foreground">{d.title}</h3>
+                        <p className="mt-1 text-[15px] leading-relaxed text-muted">{d.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </section>
+        </Reveal>
+      )}
 
       <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-16">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import DataFlow from "../../components/DataFlow";
 
@@ -107,6 +108,18 @@ const content: ServiceContent = {
     {
       q: "How is this different from AI agents?",
       a: "Agents each take on a role, like scheduling or billing. Automation is the layer underneath: it keeps information flowing between your systems, clean and in agreement, so everything built on top can rely on it.",
+    },
+    {
+      q: "Our data is a mess. Where do we start?",
+      a: (
+        <>
+          Start with{" "}
+          <Link href="/services/ai-readiness" className="text-accent underline-offset-2 hover:underline">
+            AI readiness
+          </Link>
+          . It cleans up and organizes what you already have, once. Automation keeps new information arriving clean and organized from then on.
+        </>
+      ),
     },
     {
       q: "Do I have to replace any of my software?",

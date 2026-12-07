@@ -20,9 +20,9 @@ const steps = [
   },
   {
     n: "02",
-    when: "After the call",
-    title: "A clear picture",
-    body: "Where AI fits in your business: the decisions it can sharpen, the work it can take on and what it's worth to you.",
+    when: "About two weeks",
+    title: "A clear picture of where you stand",
+    body: "An AI readiness check: we look at your systems, your files and how work really gets done, then show you what's messy, what it blocks and what to clean up first.",
   },
   {
     n: "03",
