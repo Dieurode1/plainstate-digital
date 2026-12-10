@@ -27,7 +27,7 @@ const SOURCES = [
 const STEPS = ["Reads files", "Matches records", "Sets one meaning", "Checks quality", "Watches changes"];
 const OUTS = [
   { name: "Reports", clean: "$412,300", messy: "$418,500?" },
-  { name: "AI briefings", clean: "Trusted", messy: "Unsure" },
+  { name: "Briefings", clean: "Trusted", messy: "Unsure" },
   { name: "Your apps", clean: "In sync", messy: "Out of sync" },
 ];
 
@@ -391,8 +391,8 @@ export default function DataFlow() {
             Every system in. <span className="text-accent">One version of the truth out.</span>
           </h2>
           <p className="mt-4 text-lg text-muted">
-            Most businesses connect their apps one wire at a time, and it turns into a tangle. Watch what changes when AI
-            sits in the middle, or grab the handle yourself.
+            Most businesses connect their apps one wire at a time, and it turns into a tangle. Watch what changes when one
+            matching layer sits in the middle, or grab the handle yourself.
           </p>
         </div>
 
@@ -406,8 +406,8 @@ export default function DataFlow() {
         >
           <div className="flex items-center justify-between gap-3">
             <span className="rounded-full bg-accent-tint px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-              <span className="md:hidden">↑ With AI</span>
-              <span className="hidden md:inline">← With AI</span>
+              <span className="md:hidden">↑ Connected</span>
+              <span className="hidden md:inline">← Connected</span>
             </span>
             <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-muted md:inline">
               Moves on its own · grab it anytime · Sample company
@@ -416,8 +416,8 @@ export default function DataFlow() {
               className="rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em]"
               style={{ background: "var(--sand)", color: SAND_TEXT }}
             >
-              <span className="md:hidden">Without AI ↓</span>
-              <span className="hidden md:inline">Without AI →</span>
+              <span className="md:hidden">Tangled ↓</span>
+              <span className="hidden md:inline">Tangled →</span>
             </span>
           </div>
           <p className="mt-2 text-center font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted md:hidden">
@@ -450,7 +450,7 @@ export default function DataFlow() {
               viewBox={`0 0 ${W} ${H}`}
               className="h-auto w-full"
               role="img"
-              aria-label="Six business systems. On the clean side, connected through an AI layer into one central database. On the tangled side, connected by crossing wires with duplicates and conflicting totals."
+              aria-label="Six business systems. On the clean side, connected through a matching layer into one central database. On the tangled side, connected by crossing wires with duplicates and conflicting totals."
             >
               <defs>
                 <clipPath id={"clean" + uid}>
@@ -465,7 +465,7 @@ export default function DataFlow() {
                 {cleanPaths(CLEAN)}
                 <rect x={CX} y={CY} width={CW} height={CH} rx={14} fill="#ffffff" stroke={ACCENT} strokeWidth={1.5} />
                 <text x={CX + CW / 2} y={CY + 20} textAnchor="middle" className="font-mono" fontSize={10} letterSpacing={1.6} fill={ACCENT}>
-                  AI LAYER
+                  MATCHING LAYER
                 </text>
                 {STEPS.map((s, i) => (
                   <g key={s}>
@@ -580,7 +580,7 @@ export default function DataFlow() {
                 pauseUntil.current = performance.now() + 3500;
               }}
               role="img"
-              aria-label="Six business systems. Above the line, connected through an AI layer into one central database. Below the line, a tangle of wires with duplicates and conflicting totals."
+              aria-label="Six business systems. Above the line, connected through a matching layer into one central database. Below the line, a tangle of wires with duplicates and conflicting totals."
             >
               <defs>
                 <clipPath id={"mclean" + uid}>
@@ -595,7 +595,7 @@ export default function DataFlow() {
                 {cleanPaths(M_CLEAN)}
                 <rect x={MAX} y={MAY} width={MAW} height={MAH} rx={14} fill="#ffffff" stroke={ACCENT} strokeWidth={1.5} />
                 <text x={MW / 2} y={MAY + 24} textAnchor="middle" className="font-mono" fontSize={10} letterSpacing={1.6} fill={ACCENT}>
-                  AI LAYER
+                  MATCHING LAYER
                 </text>
                 {STEPS.map((s, i) => {
                   const col = i < 3 ? 0 : 1;
@@ -713,7 +713,7 @@ export default function DataFlow() {
           </div>
 
           <label className="sr-only" htmlFor={"cmp" + uid}>
-            Compare with and without AI
+            Compare connected and tangled
           </label>
           <input
             id={"cmp" + uid}

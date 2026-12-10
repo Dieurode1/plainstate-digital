@@ -4,17 +4,17 @@ import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import ReadinessCheck from "../../components/ReadinessCheck";
 
 export const metadata: Metadata = {
-  title: "AI readiness | Plainstate Digital",
+  title: "Data cleanup | Plainstate Digital",
   description:
-    "We clean up your data and turn the facts buried in emails, PDFs, invoices and spreadsheets into organized records AI can use, linked to the right customer and job.",
+    "We clean up your data and turn the facts buried in emails, PDFs, invoices and spreadsheets into organized records you can search, sort and total, linked to the right customer and job.",
 };
 
 const content: ServiceContent = {
-  eyebrow: "AI readiness",
+  eyebrow: "Data cleanup",
   title: "Turn messy files and records",
-  titleAccent: "into data AI can use.",
+  titleAccent: "into clean, organized data.",
   intro:
-    "Most of what your business knows is buried in emails, PDFs, invoices, contracts and spreadsheets, and the rest is full of duplicates and gaps. We clean it up, pull the facts into organized records linked to the right customer and job, and show you which AI you can run first.",
+    "Most of what your business knows is buried in emails, PDFs, invoices, contracts and spreadsheets, and the rest is full of duplicates and gaps. We clean it up, pull the facts into organized records linked to the right customer and job, and show you what you can set up first.",
   outcomes: [
     {
       title: "Clean up what you have",
@@ -22,20 +22,20 @@ const content: ServiceContent = {
     },
     {
       title: "Turn paperwork into records",
-      body: "Who, what, how much and when, lifted out of every email, PDF, invoice and contract into fields AI can search and add up.",
+      body: "Who, what, how much and when, lifted out of every email, PDF, invoice and contract into fields you can search and add up.",
     },
     {
       title: "Link it all together",
-      body: "Every invoice, contract, request and payment tied to the right customer and job, so AI sees each customer's full story.",
+      body: "Every invoice, contract, request and payment tied to the right customer and job, so you see each customer's full story.",
     },
     {
       title: "Give your team clear rules",
-      body: "Which AI tools are OK, what never goes into them and who to ask. One page, in plain English.",
+      body: "Which tools are OK, what customer data never goes into them and who to ask. One page, in plain English.",
     },
   ],
   story: <ReadinessCheck />,
   deliverablesTitle: "Clean, organized records you own.",
-  deliverablesIntro: "Everything stays in your own accounts, ready for whichever AI you build first.",
+  deliverablesIntro: "Everything stays in your own accounts, ready for whatever you build next.",
   deliverablesLabel: "What you keep",
   deliverables: [
     {
@@ -55,8 +55,8 @@ const content: ServiceContent = {
       body: "Each record tied to its customer and job, with a pointer back to the document it came from.",
     },
     {
-      title: "Your first win and team AI rules",
-      body: "The AI to build first, plus a one-page policy on which tools are OK and what stays out of them.",
+      title: "Your first win and team data rules",
+      body: "What to set up first, plus a one-page policy on which tools are OK and what stays out of them.",
     },
   ],
   trustTitle: "Honest answers, even when the answer is wait.",
@@ -75,12 +75,12 @@ const content: ServiceContent = {
     },
     {
       title: "No obligation",
-      body: "If AI isn't worth it for you yet, we'll say so. The check's cost counts toward cleanup or anything you build with us.",
+      body: "If it isn't worth it for you yet, we'll say so. The check's cost counts toward cleanup or anything you build with us.",
     },
   ],
   starts: [
     {
-      title: "AI readiness check",
+      title: "Cleanup check",
       body: "Two weeks. What's messy, what it costs and what to clean up first.",
     },
     {
@@ -88,8 +88,8 @@ const content: ServiceContent = {
       body: "Clean records and your paperwork turned into organized data, sized to how much you have.",
     },
     {
-      title: "Team AI rules",
-      body: "Approved tools, a one-page policy and a short session, so your team uses AI safely starting this week.",
+      title: "Team data rules",
+      body: "Approved tools, a one-page policy and a short session, so customer data stays where it belongs.",
     },
   ],
   faqs: [
@@ -99,7 +99,7 @@ const content: ServiceContent = {
     },
     {
       q: "What do you mean by turning files into data?",
-      a: "An emailed request or a PDF invoice holds facts, but only a person reading it can see them. We pull those facts out into fields, like customer, amount and due date, and link them to the right customer and job. People call this structured data. It's what lets AI search, add up and act on what your business knows.",
+      a: "An emailed request or a PDF invoice holds facts, but only a person reading it can see them. We pull those facts out into fields, like customer, amount and due date, and link them to the right customer and job. People call this structured data. It's what lets software search, add up and act on what your business knows.",
     },
     {
       q: "Can't AI just read our files as they are?",
@@ -118,12 +118,12 @@ const content: ServiceContent = {
       a: "No. You give us view-only access through your own accounts, and you can turn it off any time.",
     },
     {
-      q: "How is this different from AI automation?",
+      q: "How is this different from workflow automation?",
       a: (
         <>
-          AI readiness is the one-time project: cleaning up and organizing what you already have.{" "}
-          <Link href="/services/ai-automation" className="text-accent underline-offset-2 hover:underline">
-            AI automation
+          Data cleanup is the one-time project: cleaning up and organizing what you already have.{" "}
+          <Link href="/services/workflow-automation" className="text-accent underline-offset-2 hover:underline">
+            Workflow automation
           </Link>{" "}
           keeps new emails and documents arriving organized from then on.
         </>

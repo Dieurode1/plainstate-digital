@@ -3,15 +3,15 @@ import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import { CustomerMap } from "../../components/CustomerMap";
 
 export const metadata: Metadata = {
-  title: "AI business intelligence | Plainstate Digital",
+  title: "Reporting and forecasting | Plainstate Digital",
   description:
-    "Your business is full of patterns. AI sorts every customer by value and habit, spots trends early, tells you what's coming, and answers your questions in plain English.",
+    "Your business is full of patterns. We sort every customer by value and habit, spot trends early, tell you what's coming and answer your questions in plain English.",
 };
 
 const content: ServiceContent = {
-  eyebrow: "AI business intelligence",
+  eyebrow: "Reporting and forecasting",
   title: "Your business is full of patterns.",
-  titleAccent: "AI finds them for you.",
+  titleAccent: "We find them for you.",
   intro:
     "It sorts every customer by value and habit, spots trends while there's still time to act, tells you what's coming next and answers your questions in plain English.",
   outcomes: [
@@ -21,7 +21,7 @@ const content: ServiceContent = {
     },
     {
       title: "Catch trends while they're small",
-      body: "A regular starts skipping. A big client pays slower. AI watches the recent pace, not just the yearly total, so you hear about it early.",
+      body: "A regular starts skipping. A big client pays slower. It watches the recent pace, not just the yearly total, so you hear about it early.",
     },
     {
       title: "Plan what's coming",
@@ -33,7 +33,7 @@ const content: ServiceContent = {
     },
   ],
   story: <CustomerMap />,
-  weekTitle: "A week with AI keeping watch.",
+  weekTitle: "A week with your numbers watched.",
   week: [
     {
       day: "Mon",
@@ -76,7 +76,7 @@ const content: ServiceContent = {
     },
     {
       title: "Not a generic chatbot",
-      body: "General AI tools know the internet. This one knows your business.",
+      body: "General chat tools know the internet. This one knows your business.",
     },
   ],
   starts: [
@@ -104,7 +104,7 @@ const content: ServiceContent = {
     },
     {
       q: "Will this work for my kind of business?",
-      a: "Yes. The example is a landscaping company, but every business has regulars, big occasional buyers, and customers who are drifting away. The AI finds them in yours.",
+      a: "Yes. The example is a landscaping company, but every business has regulars, big occasional buyers, and customers who are drifting away. We find them in yours.",
     },
     {
       q: "What if my numbers are messy?",

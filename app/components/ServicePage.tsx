@@ -37,7 +37,7 @@ function ReviewButton() {
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
       <Link href="/contact" className={buttonClass}>
-        See what AI can do for you <span aria-hidden="true" className="ml-1">→</span>
+        Book your free review <span aria-hidden="true" className="ml-1">→</span>
       </Link>
       <span className="eyebrow flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -205,7 +205,7 @@ export function ServicePage({ c }: { c: ServiceContent }) {
               See what your numbers have been trying to tell you.
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted">
-              Thirty minutes. A clear picture of where AI fits in your business.
+              Thirty minutes. A clear picture of where we&apos;d help most.
             </p>
             <div className="mt-8">
               <ReviewButton />

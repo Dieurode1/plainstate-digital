@@ -5,9 +5,9 @@ import { NetworkField } from "../components/NetworkField";
 import { ContactForm } from "../components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Book a free AI review | Plainstate Digital",
+  title: "Book a free review | Plainstate Digital",
   description:
-    "Book a free 30-minute review. We'll look at how you run your numbers today and show you where AI fits.",
+    "Book a free 30-minute review. We'll look at how you run your numbers today and show you where we'd help most.",
 };
 
 const steps = [
@@ -16,7 +16,7 @@ const steps = [
   {
     n: "03",
     title: "A 30-minute call.",
-    body: "Then a clear picture of where AI fits in your business: the decisions it can sharpen, the work it can take on and what it's worth to you.",
+    body: "Then a clear picture of where we'd help: the decisions we can sharpen, the work we can take on and what it's worth to you.",
   },
 ];
 
@@ -29,11 +29,11 @@ export default function ContactPage() {
         <NetworkField />
         <p className="eyebrow">Free 30-minute review</p>
         <h1 className="mt-4 max-w-3xl text-[40px] font-light leading-[1.05] tracking-tight text-foreground sm:text-[60px]">
-          See what AI can do for <span className="text-accent">your business.</span>
+          See what we can take off <span className="text-accent">your plate.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-muted">
-          Book a free 30-minute review. We&apos;ll look at how you run your numbers today and show you where AI
-          fits. No prep needed.
+          Book a free 30-minute review. We&apos;ll look at how you run your numbers today and show you where we&apos;d
+          help most. No prep needed.
         </p>
       </section>
 

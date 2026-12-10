@@ -293,7 +293,7 @@ export function AskBusiness() {
           <p className="max-w-[80%] rounded-2xl rounded-br-md bg-accent-tint px-4 py-2.5 text-[15px] text-foreground">{item.q}</p>
         </div>
 
-        <ul className="mt-5 space-y-2" aria-label="How the AI worked it out">
+        <ul className="mt-5 space-y-2" aria-label="How the answer was worked out">
           {item.steps.map((s, i) => {
             const done = phase > i;
             const working = phase === i && started;

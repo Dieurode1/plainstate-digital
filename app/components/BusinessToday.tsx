@@ -152,7 +152,7 @@ function OneView({ typed }: { typed: number }) {
     <>
       <p className="eyebrow flex items-center gap-2">
         <span className="live-dot h-1.5 w-1.5 rounded-full bg-live" aria-hidden="true" />
-        AI · one view
+        One view
       </p>
       <p className="mt-2 text-[13px] text-muted">Revenue this month</p>
       <p className="mt-1 text-[32px] font-light tracking-tight text-foreground">$51,900</p>
@@ -211,7 +211,7 @@ function MobileScene() {
           className="absolute left-0 top-0 whitespace-nowrap rounded-full bg-accent-tint px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent"
           style={{ opacity: "clamp(0, calc((var(--p, 0) - 0.6) * 6), 1)" }}
         >
-          ✓ Matched by AI
+          ✓ Matched automatically
         </span>
       </div>
 
@@ -408,11 +408,11 @@ export function BusinessToday() {
       <div className="max-w-2xl">
         <p className="eyebrow">Your business today</p>
         <h2 className="mt-4 text-[34px] font-light leading-[1.1] tracking-tight text-foreground sm:text-[46px]">
-          Your numbers live in a pile of apps. <span className="text-accent">AI reads them all at once.</span>
+          Your numbers live in a pile of apps. <span className="text-accent">We pull them into one view.</span>
         </h2>
         <p className="mt-5 text-[17px] leading-relaxed text-muted">
-          Your bank says one thing, your invoices say another, and the spreadsheet you update on Sundays says a third. Our
-          AI pulls them together, checks them against each other, and tells you which number to trust, and why.
+          Your bank says one thing, your invoices say another, and the spreadsheet you update on Sundays says a third. We
+          pull them together, check them against each other and tell you which number to trust, and why.
         </p>
       </div>
 

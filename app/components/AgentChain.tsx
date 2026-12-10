@@ -493,7 +493,7 @@ function Schedule({ s }: { s: Sched }) {
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
           Rivera addition · next 3 weeks
         </span>
-        <span className="hidden font-mono text-[11px] text-muted sm:inline">Updates as the agents work</span>
+        <span className="hidden font-mono text-[11px] text-muted sm:inline">Updates as the assistants work</span>
       </div>
       <div className="mt-3 grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1.5 sm:grid-cols-[7.5rem_1fr]">
         <span />
@@ -699,7 +699,7 @@ function PhoneRing({
         viewBox={`0 0 ${PW} ${PH}`}
         className="h-auto w-full"
         role="img"
-        aria-label="Seven AI agents around one job, passing work to each other"
+        aria-label="Seven assistants around one job, passing work to each other"
       >
         {AGENTS.map((a) => (
           <line
@@ -1010,10 +1010,10 @@ export default function AgentChain() {
         <div className="max-w-3xl">
           <p className="eyebrow">The chain reaction</p>
           <h2 className="mt-3 text-3xl font-light tracking-tight text-foreground sm:text-5xl">
-            One job. Seven agents. <span className="text-accent">Watch them work together.</span>
+            One job. Seven assistants. <span className="text-accent">Watch them work together.</span>
           </h2>
           <p className="mt-4 text-lg text-muted">
-            Something changes on a job. Pick an event and watch the agents pass the work along.
+            Something changes on a job. Pick an event and watch the assistants pass the work along.
           </p>
           <p className="mt-2 text-[15px] text-muted">Not a builder? Swap in your own business. The names change, the chain reactions don&apos;t.</p>
           <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
@@ -1087,7 +1087,7 @@ export default function AgentChain() {
                   viewBox={`0 0 ${W} ${H}`}
                   className="h-auto w-full"
                   role="img"
-                  aria-label="Seven AI agents around one job, reading the builder's information and passing work to each other"
+                  aria-label="Seven assistants around one job, reading the builder's information and passing work to each other"
                 >
                   {AGENTS.map((a) => (
                     <line

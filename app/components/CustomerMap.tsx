@@ -60,7 +60,7 @@ const YEAR_NOTES: Record<number, string> = {
   2: "March. Seasonal projects light up, right on schedule.",
   4: "May. New customers from the spring start booking regular visits.",
   6: "July. A handful of weekly customers start skipping visits. Easy to miss in a busy month.",
-  9: "October. The AI flags Maria: 3 skipped visits in 5 weeks.",
+  9: "October. Maria gets flagged: 3 skipped visits in 5 weeks.",
   11: "December. Her yearly total still says regular. Her recent pace says she's slipping, along with 14 others. Caught early, a phone call keeps most of them.",
 };
 const ASKS: { key: AskKey; q: string }[] = [
@@ -658,7 +658,7 @@ export function CustomerMap() {
               <g className="map-scan" pointerEvents="none">
                 <rect x={L - 14} y={T} width={28} height={H - T - B} fill="url(#map-scan-glow)" />
                 <line x1={L} x2={L} y1={T} y2={H - B} stroke="#19c2b5" strokeWidth={1.5} />
-                <text x={L + 6} y={T + 10} fontSize={f(10)} className="font-mono" fill="#0e9c93">AI SORTING</text>
+                <text x={L + 6} y={T + 10} fontSize={f(10)} className="font-mono" fill="#0e9c93">SORTING</text>
               </g>
             )}
 
@@ -768,7 +768,7 @@ export function CustomerMap() {
               ) : watching ? (
                 yearNote
               ) : (
-                "Press play to watch the last 12 months unfold, and see what the AI caught along the way."
+                "Press play to watch the last 12 months unfold, and see what got caught along the way."
               )}
             </p>
           </div>
@@ -812,7 +812,7 @@ export function CustomerMap() {
                   <p className="mt-0.5 text-[22px] font-light tracking-tight text-foreground">{money(answers[ask].dollars)}</p>
                 </div>
               </div>
-              <AiBox tone={answers[ask].tone} label="AI answer">
+              <AiBox tone={answers[ask].tone} label="Answer">
                 {answers[ask].text}
               </AiBox>
             </div>
@@ -841,7 +841,7 @@ export function CustomerMap() {
                   </div>
                 ))}
               </div>
-              <AiBox tone={focus === "slipping" ? "warn" : "good"} label="AI suggestion">
+              <AiBox tone={focus === "slipping" ? "warn" : "good"} label="Suggestion">
                 {SEGS[focus].advice}
               </AiBox>
             </div>
@@ -881,7 +881,7 @@ export function CustomerMap() {
                 ))}
               </div>
 
-              <AiBox tone={sel.name === "Maria" || sel.seg === "slipping" ? "warn" : "good"} label="AI suggestion">
+              <AiBox tone={sel.name === "Maria" || sel.seg === "slipping" ? "warn" : "good"} label="Suggestion">
                 {adviceFor(sel)}
               </AiBox>
             </div>

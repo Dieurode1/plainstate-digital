@@ -8,7 +8,7 @@ import { Reveal } from "../components/Reveal";
 export const metadata: Metadata = {
   title: "How it works | Plainstate Digital",
   description:
-    "From a free 30-minute review to AI working in your business. We start with one problem worth solving, get it working, then build from there.",
+    "From a free 30-minute review to your first win, working in your business. We start with one problem worth solving, get it working, then build from there.",
 };
 
 const steps = [
@@ -22,7 +22,7 @@ const steps = [
     n: "02",
     when: "About two weeks",
     title: "A clear picture of where you stand",
-    body: "An AI readiness check: we look at your systems, your files and how work really gets done, then show you what's messy, what it blocks and what to clean up first.",
+    body: "A cleanup check: we look at your systems, your files and how work really gets done, then show you what's messy, what it blocks and what to clean up first.",
   },
   {
     n: "03",
@@ -81,7 +81,7 @@ const faqs = [
     a: "Every business is different, so the price comes in your plan, in writing, before anything starts.",
   },
   {
-    q: "What if AI isn't a fit for us?",
+    q: "What if this isn't a fit for us?",
     a: "We'll tell you on the call. The review is free either way.",
   },
 ];
@@ -93,7 +93,7 @@ function ReviewButton() {
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
       <Link href="/contact" className={buttonClass}>
-        See what AI can do for you <span aria-hidden="true" className="ml-1">→</span>
+        Book your free review <span aria-hidden="true" className="ml-1">→</span>
       </Link>
       <span className="eyebrow flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -123,7 +123,7 @@ export default function HowItWorksPage() {
         <NetworkField />
         <p className="eyebrow">How it works</p>
         <h1 className="mt-4 max-w-4xl text-[40px] font-light leading-[1.05] tracking-tight text-foreground sm:text-[60px]">
-          From first call to <span className="text-accent">working AI.</span>
+          From first call to <span className="text-accent">your first win.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-muted">
           No big project to sign up for. We start with one problem worth solving, get it working, then build from
@@ -180,7 +180,7 @@ export default function HowItWorksPage() {
         <section className="mx-auto max-w-6xl px-6 py-16">
           <p className="eyebrow">Who does what</p>
           <h2 className="mt-4 max-w-3xl text-[32px] font-light leading-[1.1] tracking-tight text-foreground sm:text-[40px]">
-            You run your business. <span className="text-accent">We handle the AI.</span>
+            You run your business. <span className="text-accent">We handle the tech.</span>
           </h2>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             <div className="glass-card p-6 sm:p-8">
@@ -241,7 +241,7 @@ export default function HowItWorksPage() {
               See what your numbers have been trying to tell you.
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted">
-              Thirty minutes. A clear picture of where AI fits in your business.
+              Thirty minutes. A clear picture of where we&apos;d help most.
             </p>
             <div className="mt-8">
               <ReviewButton />

@@ -3,15 +3,15 @@ import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import AgentChain from "../../components/AgentChain";
 
 export const metadata: Metadata = {
-  title: "AI agents | Plainstate Digital",
-  description: "AI agents that answer leads, keep the schedule straight, get invoices out and chase paperwork, so nothing falls through the cracks.",
+  title: "Back-office support | Plainstate Digital",
+  description: "Back-office help that answers leads, keeps the schedule straight, gets invoices out and chases paperwork, so nothing falls through the cracks.",
 };
 
 const content: ServiceContent = {
-  eyebrow: "AI agents",
+  eyebrow: "Back-office support",
   title: "A team that works around the clock,",
   titleAccent: "so yours doesn't have to.",
-  intro: "Think of AI agents as extra help for the work that eats your nights and weekends: answering new leads, keeping the schedule straight, getting invoices out and chasing paperwork. Each one owns its piece, and when plans change, they keep each other in the loop. It's more capacity without more payroll. You get a short summary and only the calls that need you.",
+  intro: "Think of it as extra help for the work that eats your nights and weekends: answering new leads, keeping the schedule straight, getting invoices out and chasing paperwork. Each assistant owns its piece, and when plans change, they keep each other in the loop. It's more capacity without more payroll. You get a short summary and only the calls that need you.",
   outcomes: [
     {
       title: "Never miss a lead",
@@ -111,19 +111,19 @@ const content: ServiceContent = {
   ],
   faqs: [
     {
-      q: "What can the agents see, and is my information safe?",
-      a: "Each agent only gets the access its job needs, and your information stays in your own accounts. When we set it up, we'll walk you through exactly what each one can see.",
+      q: "What can the assistants see, and is my information safe?",
+      a: "Each assistant only gets the access its job needs, and your information stays in your own accounts. When we set it up, we'll walk you through exactly what each one can see.",
     },
     {
       q: "How is this different from a chatbot or regular automation?",
-      a: "A chatbot answers questions. Regular automation repeats the same step. AI agents each take on a full role, like billing or scheduling, decide what comes next and coordinate with each other when something changes.",
+      a: "A chatbot answers questions. Regular automation repeats the same step. These assistants each take on a full role, like billing or scheduling, decide what comes next and coordinate with each other when something changes.",
     },
     {
       q: "Will this work for my kind of business?",
-      a: "Yes, if your week has leads to answer, jobs to schedule, invoices to send and paperwork to keep up with. On the free review, we'll map out which agents would help you first.",
+      a: "Yes, if your week has leads to answer, jobs to schedule, invoices to send and paperwork to keep up with. On the free review, we'll map out which assistants would help you first.",
     },
     {
-      q: "What if an agent gets something wrong?",
+      q: "What if an assistant gets something wrong?",
       a: "It works inside the limits you set, so a mistake stays small and easy to spot. Correct it, and we update its rules so it doesn't happen again.",
     },
     {
@@ -133,6 +133,6 @@ const content: ServiceContent = {
   ],
 };
 
-export default function AiAgentsPage() {
+export default function BackOfficeSupportPage() {
   return <ServicePage c={content} />;
 }

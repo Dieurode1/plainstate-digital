@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 
 const links = [
   { title: "Home", body: "Start from the top.", href: "/" },
-  { title: "AI readiness", body: "Messy files and records, turned into data AI can use.", href: "/services/ai-readiness" },
-  { title: "AI business intelligence", body: "Answers, insights and forecasts from your own numbers.", href: "/services/ai-business-intelligence" },
-  { title: "AI agents", body: "A team that works around the clock, so yours doesn't have to.", href: "/services/ai-agents" },
-  { title: "AI automation", body: "Fewer mistakes, faster handoffs, and numbers you can trust.", href: "/services/ai-automation" },
-  { title: "How it works", body: "From first call to working AI.", href: "/how-it-works" },
+  { title: "Data cleanup", body: "Messy files and records, turned into clean, organized data.", href: "/services/data-cleanup" },
+  { title: "Reporting and forecasting", body: "Answers, insights and forecasts from your own numbers.", href: "/services/reporting-and-forecasting" },
+  { title: "Back-office support", body: "A team that works around the clock, so yours doesn't have to.", href: "/services/back-office-support" },
+  { title: "Workflow automation", body: "Fewer mistakes, faster handoffs and numbers you can trust.", href: "/services/workflow-automation" },
+  { title: "How it works", body: "From first call to your first win.", href: "/how-it-works" },
 ];
 
 export default function NotFound() {

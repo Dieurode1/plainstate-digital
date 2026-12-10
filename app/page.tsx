@@ -15,53 +15,53 @@ const checklist = [
   "You're never quite sure how much cash you'll have a few weeks from now.",
   "Late payments and slow months catch you by surprise.",
   "Someone loses hours every week pulling reports together or chasing follow-ups.",
-  "You know AI could help, but you're not sure where it fits or whether you can trust it.",
+  "You've tried new tools before, and they turned into one more thing to manage.",
 ];
 
 const services = [
   {
     n: "01",
-    title: "AI readiness",
-    body: "Messy files and records, turned into data AI can use. Duplicates get merged, and the facts buried in emails, PDFs and spreadsheets get pulled into organized records tied to the right customer and job.",
-    href: "/services/ai-readiness",
+    title: "Data cleanup",
+    body: "Messy files and records, turned into clean, organized data. Duplicates get merged, and the facts buried in emails, PDFs and spreadsheets get pulled into organized records tied to the right customer and job.",
+    href: "/services/data-cleanup",
   },
   {
     n: "02",
-    title: "AI business intelligence",
+    title: "Reporting and forecasting",
     body: "Answers, insights and forecasts from your own numbers. See where cash, sales and customers are heading, and why, before it shows up in the bank.",
-    href: "/services/ai-business-intelligence",
+    href: "/services/reporting-and-forecasting",
   },
   {
     n: "03",
-    title: "AI agents",
+    title: "Back-office support",
     body: "A team that works around the clock, so yours doesn't have to. Leads answered, invoices out, paperwork chased, and everyone kept in the loop when plans change.",
-    href: "/services/ai-agents",
+    href: "/services/back-office-support",
   },
   {
     n: "04",
-    title: "AI automation",
-    body: "Fewer mistakes, faster handoffs, and numbers you can trust. Your systems agree on every customer and every total, so reports start from one version of the truth.",
-    href: "/services/ai-automation",
+    title: "Workflow automation",
+    body: "Fewer mistakes, faster handoffs and numbers you can trust. Your systems agree on every customer and every total, so reports start from one version of the truth.",
+    href: "/services/workflow-automation",
   },
 ];
 
 const steps = [
-  { n: "01", title: "Review", body: "A free 30-minute call about how you run your numbers today. You leave knowing where AI would help most and what it's worth to you." },
-  { n: "02", title: "Plan", body: "If AI fits, we start with your biggest win, priced and scheduled before any work begins. Then we build on it." },
-  { n: "03", title: "Build", body: "We set up your AI on your real numbers and agree on what each one means, so revenue is revenue everywhere. You see it working before it goes live." },
+  { n: "01", title: "Review", body: "A free 30-minute call about how you run your numbers today. You leave knowing where we'd help most and what it's worth to you." },
+  { n: "02", title: "Plan", body: "If there's a fit, we start with your biggest win, priced and scheduled before any work begins. Then we build on it." },
+  { n: "03", title: "Build", body: "We build it on your real numbers and agree on what each one means, so revenue is revenue everywhere. You see it working before it goes live." },
   { n: "04", title: "Support", body: "We keep it running, fix anything that breaks, and keep tuning it based on how your team actually uses it." },
 ];
 
 const faqs = [
   { q: "Is my data safe? Who can see it?", a: "Your data stays in accounts set up in your name. Only the small team that builds and maintains your systems can get in, and we keep that list short." },
-  { q: "How is this different from the AI chatbots I already use?", a: "Those know the internet. This knows your business. It works from your own numbers, uses your definitions, and shows where every answer came from." },
+  { q: "How is this different from the AI chatbots I already use?", a: "Those know the internet. This knows your business. It works from your own numbers, uses your definitions and shows where every answer came from." },
   { q: "Do I need to be technical?", a: "No. If you can ask a question in an email, you can use what we build. We handle the setup and the upkeep." },
   { q: "Will it work with the software I already use?", a: "Usually, yes. Most accounting, sales and payment tools can be connected, and we'll check yours on the review call." },
-  { q: "What if our data is a mess?", a: "That's normal, and it's where we start. We clean up and organize what you have before anything gets built, so the AI works from records it can trust." },
+  { q: "What if our data is a mess?", a: "That's normal, and it's where we start. We clean up and organize what you have before anything gets built, so everything on top works from records you can trust." },
   { q: "What does it cost?", a: "It depends on what we build, so every project is scoped after the free review. You'll know the price before anything starts." },
   { q: "Who fixes it if something breaks?", a: "We do. We keep an eye on everything we build and fix problems as they come up." },
   { q: "Is the review really free?", a: "Yes. It's thirty minutes, and if there's nothing worth building, we'll tell you." },
-  { q: "What if the AI gets something wrong?", a: "Every answer shows where it came from, and anything outside the limits you set comes to you first. If something looks off, we fix it." },
+  { q: "What if it gets something wrong?", a: "Every answer shows where it came from, and anything outside the limits you set comes to you first. If something looks off, we fix it." },
   { q: "Will this replace anyone on my team?", a: "No. It takes the repetitive work off their plate so they can spend more time on customers and growing the business." },
 ];
 
@@ -72,7 +72,7 @@ function ReviewButton() {
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
       <Link href="/contact" className={buttonClass}>
-        See what AI can do for you{" "}
+        Book your free review{" "}
         <span aria-hidden="true" className="ml-1">
           →
         </span>
@@ -104,13 +104,13 @@ export default function Home() {
       <section className="relative isolate mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-10 md:grid-cols-[1.15fr_1fr] md:pt-20">
         <NetworkField />
         <div>
-          <p className="eyebrow mb-5">AI business intelligence · South Florida</p>
+          <p className="eyebrow mb-5">For South Florida businesses</p>
           <h1 className="text-4xl font-light leading-[1.05] tracking-[-0.03em] md:text-6xl">
             Know what&apos;s happening in your business,{" "}
             <span className="text-accent">without digging.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            AI that keeps an eye on your cash, sales and customers, explains what changed and handles the follow-up. The big decisions stay yours.
+            We keep an eye on your cash, sales and customers, tell you what changed and handle the follow-up. The big decisions stay yours.
           </p>
           <div className="mt-8">
             <ReviewButton />
@@ -155,8 +155,8 @@ export default function Home() {
 
       <Reveal>
         <section id="services" className="mx-auto max-w-6xl px-6 py-24">
-          <SectionHeading eyebrow="What we do" title="Four ways AI fits into your business." />
-          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">Not another dashboard to check. AI built on your own numbers, around how you run your business.</p>
+          <SectionHeading eyebrow="What we do" title="Four ways we take work off your plate." />
+          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">Not another dashboard to check. Built on your own numbers, around how you run your business.</p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
               <div key={s.n} className="glass-card flex flex-col p-7">
@@ -241,7 +241,7 @@ export default function Home() {
             <h2 className="mx-auto max-w-3xl text-3xl font-light leading-[1.1] tracking-[-0.03em] md:text-5xl">
               See what your numbers have been trying to tell you.
             </h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted">Thirty minutes. A clear picture of where AI fits in your business.</p>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted">Thirty minutes. A clear picture of where we&apos;d help most.</p>
             <div className="mt-10 flex justify-center">
               <ReviewButton />
             </div>

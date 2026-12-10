@@ -66,7 +66,7 @@ export default function Image() {
 
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 820 }}>
             <div style={{ fontSize: 22, letterSpacing: 4, color: "#8fe3d9", textTransform: "uppercase" }}>
-              AI business intelligence
+              Clean data · Clear numbers · Less busywork
             </div>
             <div style={{ display: "flex", flexDirection: "column", marginTop: 22, fontSize: 68, lineHeight: 1.06, letterSpacing: -1.5, fontWeight: 300 }}>
               <span>Know what&apos;s happening in your business,</span>

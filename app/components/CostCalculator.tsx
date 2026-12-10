@@ -109,7 +109,7 @@ export function CostCalculator() {
         </h2>
         <p className="mt-5 text-[17px] leading-relaxed text-muted">
           Count the hours your team spends pulling reports, chasing invoices and copying numbers between apps.
-          That&apos;s the work AI takes off your plate.
+          That&apos;s the work we take off your plate.
         </p>
       </div>
 
@@ -138,7 +138,7 @@ export function CostCalculator() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <p className="text-[13px] text-muted">Rough math. The free review gets you real numbers.</p>
           <Link href="/contact" className="text-[14px] font-medium text-accent transition hover:opacity-70">
-            See what AI can do for you <span aria-hidden="true">→</span>
+            Book your free review <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

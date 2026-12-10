@@ -4,10 +4,10 @@ const columns = [
   {
     title: "Services",
     links: [
-      { label: "AI readiness", href: "/services/ai-readiness" },
-      { label: "AI business intelligence", href: "/services/ai-business-intelligence" },
-      { label: "AI agents", href: "/services/ai-agents" },
-      { label: "AI automation", href: "/services/ai-automation" },
+      { label: "Data cleanup", href: "/services/data-cleanup" },
+      { label: "Reporting and forecasting", href: "/services/reporting-and-forecasting" },
+      { label: "Back-office support", href: "/services/back-office-support" },
+      { label: "Workflow automation", href: "/services/workflow-automation" },
     ],
   },
   {
@@ -31,13 +31,13 @@ export function SiteFooter() {
             <span className="mt-0.5 font-mono text-[10.5px] uppercase leading-none tracking-[0.2em] text-muted">digital</span>
           </p>
           <p className="mt-2 max-w-[260px] text-[14px] leading-relaxed text-muted">
-            AI business intelligence for South Florida businesses.
+            Clean data, clear numbers and less busywork for South Florida businesses.
           </p>
           <Link
             href="/contact"
             className="mt-5 inline-block text-[14px] font-medium text-accent transition hover:opacity-70"
           >
-            See what AI can do for you <span aria-hidden="true">→</span>
+            Book your free review <span aria-hidden="true">→</span>
           </Link>
         </div>
 

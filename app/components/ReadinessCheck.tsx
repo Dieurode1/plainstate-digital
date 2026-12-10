@@ -136,55 +136,55 @@ const STAGES = [
     caption: "Everything about one customer and one job, spread across five places.",
     tally: "9,800 invoices · 380 contracts · 6,000 emails · 4 customer spreadsheets · 3 years of bank downloads",
     pct: 6,
-    note: "This is how most businesses look inside. AI can read each of these files, but it can't tell they're the same person, what's owed or what's due.",
+    note: "This is how most businesses look inside. Anyone can open these files, but no system can tell they're the same person, what's owed or what's due.",
   },
   {
     name: "Organized",
-    next: "Make it AI-ready →",
+    next: "Link it up →",
     caption: "Cleaned up and organized: the facts lift out of each file, duplicates merge and formats line up.",
     tally: "58,000 facts pulled out · 1,140 duplicate customers merged · every date and phone number written one way",
     pct: 41,
-    note: "Organized, but still in separate piles. AI can search the facts now, but it can't see that they belong to one customer and one job.",
+    note: "Organized, but still in separate piles. You can search the facts now, but nothing shows they belong to one customer and one job.",
   },
   {
-    name: "AI-ready",
+    name: "Linked",
     next: "Start over",
-    caption: "AI-ready: every fact is linked to the right customer and job, with a pointer back to where it came from.",
+    caption: "Linked: every fact is tied to the right customer and job, with a pointer back to where it came from.",
     tally: "Every fact linked to one of 2,900 customers and 9,800 jobs",
     pct: 94,
-    note: "One customer, one job, every fact in its place and traceable to the line it came from. That's what AI needs to answer questions and act on them.",
+    note: "One customer, one job, every fact in its place and traceable to the line it came from. Now reports add up and follow-ups can run on their own.",
   },
 ] as const;
 
 const PROJECTS: Project[] = [
   {
     name: "Always-on front desk",
-    service: "AI agents",
-    href: "/services/ai-agents",
+    service: "Back-office support",
+    href: "/services/back-office-support",
     does: "Answers calls and texts and books visits from one clean customer list.",
     needs: 1,
     waits: "organized customers and requests",
   },
   {
     name: "Weekly cash outlook",
-    service: "AI business intelligence",
-    href: "/services/ai-business-intelligence",
+    service: "Reporting and forecasting",
+    href: "/services/reporting-and-forecasting",
     does: "What's coming in and going out over the next eight weeks.",
     needs: 2,
     waits: "invoices matched to payments",
   },
   {
     name: "Customer health check",
-    service: "AI business intelligence",
-    href: "/services/ai-business-intelligence",
+    service: "Reporting and forecasting",
+    href: "/services/reporting-and-forecasting",
     does: "Which customers are growing, slipping or coming up for renewal.",
     needs: 2,
     waits: "every job linked to one customer",
   },
   {
     name: "Renewal follow-up",
-    service: "AI agents",
-    href: "/services/ai-agents",
+    service: "Back-office support",
+    href: "/services/back-office-support",
     does: "Reaches out before a maintenance plan lapses, with the customer's history in hand.",
     needs: 2,
     waits: "contract dates linked to the customer",
@@ -381,7 +381,7 @@ function DocRow({ doc, stage, focus, onFocus }: { doc: Doc; stage: Stage; focus:
             }`}
           >
             <span className="font-mono text-[18px] text-[#C9A46A]">?</span>
-            <span className="px-3 text-[13px] text-[#7A5A1E]">Nothing AI can read yet</span>
+            <span className="px-3 text-[13px] text-[#7A5A1E]">Nothing a system can read yet</span>
           </div>
           <div aria-hidden={!shown} className={shown ? "" : "invisible"}>
             <ul className="divide-y divide-line overflow-hidden rounded-lg border border-[rgba(11,122,118,0.25)] bg-white/85">
@@ -475,7 +475,7 @@ function RecordPanel({ stage, focus, onFocus }: { stage: Stage; focus: Focus; on
             stage === 0 ? "bg-[#f4ebdd] text-[#7A5A1E]" : stage === 1 ? "bg-accent-tint text-accent" : "bg-accent text-white"
           }`}
         >
-          {stage === 0 ? "3 copies" : stage === 1 ? "1 clean record" : "AI-ready"}
+          {stage === 0 ? "3 copies" : stage === 1 ? "1 clean record" : "Linked"}
         </span>
       </div>
 
@@ -596,9 +596,9 @@ export function ReadinessCheck() {
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-3xl">
-          <p className="eyebrow">From messy to AI-ready</p>
+          <p className="eyebrow">From messy to ready to use</p>
           <h2 className="mt-3 text-3xl font-light tracking-tight text-foreground sm:text-5xl">
-            One customer. Five places. <span className="text-accent">One record AI can use.</span>
+            One customer. Five places. <span className="text-accent">One clean record.</span>
           </h2>
           <p className="mt-4 text-lg text-muted">
             In this sample business, everything about one customer and one job is spread across an email, a PDF, a scan, a spreadsheet and the
@@ -638,7 +638,7 @@ export function ReadinessCheck() {
             </div>
             <div>
               <div className="flex items-baseline justify-between gap-3">
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">Records AI can use</span>
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">Records ready to use</span>
                 <span className="text-[28px] font-medium tabular-nums tracking-tight" style={{ color: stage === 0 ? "#7A5A1E" : "#0B7A76" }}>
                   {s.pct}%
                 </span>
@@ -646,7 +646,7 @@ export function ReadinessCheck() {
               <div
                 className="mt-2 h-2 overflow-hidden rounded-full bg-[rgba(15,19,22,0.07)]"
                 role="meter"
-                aria-label="Records AI can use"
+                aria-label="Records ready to use"
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={s.pct}
@@ -686,7 +686,7 @@ export function ReadinessCheck() {
 
           <div className="mt-8 border-t border-line pt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[19px] font-medium tracking-tight text-foreground">What AI this business can run</h3>
+              <h3 className="text-[19px] font-medium tracking-tight text-foreground">What this business can set up next</h3>
               <p className="text-[14px] text-muted">Each one waits on the step it depends on.</p>
             </div>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

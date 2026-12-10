@@ -225,7 +225,7 @@ export function ItNotices() {
           It notices <span className="text-accent">before you do.</span>
         </h2>
         <p className="mt-5 text-[17px] leading-relaxed text-muted">
-          AI watches your numbers every day, not once a month. When something starts to drift, you
+          Your numbers get checked every day, not once a month. When something starts to drift, you
           hear about it while there&apos;s still time to fix it.
         </p>
         <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
@@ -245,7 +245,7 @@ export function ItNotices() {
             className="h-auto w-full cursor-crosshair"
             style={{ touchAction: "pan-y" }}
             role="img"
-            aria-label="Sample chart of cash on hand with an AI forecast for the next seven weeks"
+            aria-label="Sample chart of cash on hand with a forecast for the next seven weeks"
             onPointerMove={onMove}
             onPointerDown={onMove}
             onPointerLeave={() => setHover(null)}
@@ -280,7 +280,7 @@ export function ItNotices() {
               <line x1={x(TODAY)} x2={x(TODAY)} y1={Y1 - 10} y2={Y0} stroke="var(--live)" strokeWidth={1} strokeDasharray="3 4" />
               <circle cx={x(TODAY)} cy={y(vals[TODAY])} r={4.5} fill="var(--live)" />
               <text x={x(TODAY)} y={Y1 - 18} textAnchor="middle" className="font-mono" fontSize={10 * ts} fill="var(--accent)">
-                {phone ? "AI NOTICED" : "AI NOTICED · TODAY"}
+                {phone ? "NOTICED" : "NOTICED · TODAY"}
               </text>
             </g>
 
@@ -361,7 +361,7 @@ export function ItNotices() {
         >
           <p className="eyebrow flex items-center gap-2">
             <span className="live-dot h-1.5 w-1.5 rounded-full bg-live" aria-hidden="true" />
-            AI alert
+            Heads-up
           </p>
           <p className="mt-2 text-[15px] font-medium leading-snug text-foreground">{title}</p>
           <p className="mt-1.5 text-[14px] leading-snug text-muted">{detail}</p>

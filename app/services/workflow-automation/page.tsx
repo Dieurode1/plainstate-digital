@@ -4,15 +4,15 @@ import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import DataFlow from "../../components/DataFlow";
 
 export const metadata: Metadata = {
-  title: "AI automation | Plainstate Digital",
-  description: "AI automation that gets your systems talking: it reads files, matches records, agrees on what each number means and catches mistakes, so every report starts from one version of the truth.",
+  title: "Workflow automation | Plainstate Digital",
+  description: "We get your systems talking: reading files, matching records, agreeing on what each number means and catching mistakes, so every report starts from one version of the truth.",
 };
 
 const content: ServiceContent = {
-  eyebrow: "AI automation",
-  title: "Fewer mistakes, faster handoffs,",
+  eyebrow: "Workflow automation",
+  title: "Fewer mistakes, faster handoffs",
   titleAccent: "and numbers you can trust.",
-  intro: "Every department already has its own system. AI automation gets them talking: it reads the files, matches the records, agrees on what each number means and catches mistakes before they spread. Everything lands in one central place your reports, your team and your AI tools can rely on.",
+  intro: "Every department already has its own system. We get them talking: reading the files, matching the records, agreeing on what each number means and catching mistakes before they spread. Everything lands in one central place your reports and your team can rely on.",
   outcomes: [
     {
       title: "Enter it once",
@@ -106,16 +106,16 @@ const content: ServiceContent = {
   ],
   faqs: [
     {
-      q: "How is this different from AI agents?",
-      a: "Agents each take on a role, like scheduling or billing. Automation is the layer underneath: it keeps information flowing between your systems, clean and in agreement, so everything built on top can rely on it.",
+      q: "How is this different from back-office support?",
+      a: "Back-office support takes on roles, like scheduling or billing. Workflow automation is the layer underneath: it keeps information flowing between your systems, clean and in agreement, so everything built on top can rely on it.",
     },
     {
       q: "Our data is a mess. Where do we start?",
       a: (
         <>
           Start with{" "}
-          <Link href="/services/ai-readiness" className="text-accent underline-offset-2 hover:underline">
-            AI readiness
+          <Link href="/services/data-cleanup" className="text-accent underline-offset-2 hover:underline">
+            Data cleanup
           </Link>
           . It cleans up and organizes what you already have, once. Automation keeps new information arriving clean and organized from then on.
         </>
@@ -126,8 +126,8 @@ const content: ServiceContent = {
       a: "No. We work with the systems you already have and connect them to one central place.",
     },
     {
-      q: "We already have some automations. Why add AI?",
-      a: "Basic automations copy data from one place to another. They don't notice duplicates, mixed definitions or a field that changed overnight. The AI layer does, and it fixes or flags them.",
+      q: "We already have some automations. What's different?",
+      a: "Basic automations copy data from one place to another. They don't notice duplicates, mixed definitions or a field that changed overnight. This does, and it fixes or flags them.",
     },
     {
       q: "What happens when something breaks?",
@@ -140,6 +140,6 @@ const content: ServiceContent = {
   ],
 };
 
-export default function AiAutomationPage() {
+export default function WorkflowAutomationPage() {
   return <ServicePage c={content} />;
 }
