@@ -4,6 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { NetworkField } from "./NetworkField";
 import { Reveal } from "./Reveal";
+import { UnderTheHood, type Hood } from "./UnderTheHood";
 
 type Item = { title: string; body: string };
 type Day = { day: string; time: string; title: string; body: string };
@@ -28,6 +29,7 @@ export type ServiceContent = {
   starts: Item[];
   faqs: Faq[];
   story?: ReactNode;
+  hood?: Hood;
 };
 
 const buttonClass =
@@ -80,6 +82,8 @@ export function ServicePage({ c }: { c: ServiceContent }) {
       </Reveal>
 
       {c.story}
+
+      {c.hood && <UnderTheHood hood={c.hood} />}
 
       {c.week && c.week.length > 0 && (
         <Reveal>

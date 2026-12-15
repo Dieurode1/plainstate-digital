@@ -9,7 +9,17 @@ import { NetworkField } from "./components/NetworkField";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import Reveal from "./components/Reveal";
+import { UnderTheHood } from "./components/UnderTheHood";
 
+const homeHood = {
+  title: "Under all of it, there's AI built around your business.",
+  intro: "It runs in the background of the apps you already use. Here's what it's doing.",
+  points: [
+    { title: "Reads what people used to retype", body: "Emails, PDFs, invoices and spreadsheets get read and turned into organized records, so nobody copies numbers from one screen to another." },
+    { title: "Checks the numbers every day", body: "It matches records across your apps, spots what's off and forecasts what's coming from the recent pace." },
+    { title: "Gets sharper as your team uses it", body: "When someone fixes a match or a label, that fix is saved as a rule, so the same mistake doesn't come back." },
+  ],
+};
 const checklist = [
   "You're making big calls on instinct because the real numbers take too long to get.",
   "You're never quite sure how much cash you'll have a few weeks from now.",
@@ -27,9 +37,9 @@ const services = [
   },
   {
     n: "02",
-    title: "Reporting and forecasting",
+    title: "Business intelligence",
     body: "Answers, insights and forecasts from your own numbers. See where cash, sales and customers are heading, and why, before it shows up in the bank.",
-    href: "/services/reporting-and-forecasting",
+    href: "/services/business-intelligence",
   },
   {
     n: "03",
@@ -104,13 +114,13 @@ export default function Home() {
       <section className="relative isolate mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-10 md:grid-cols-[1.15fr_1fr] md:pt-20">
         <NetworkField />
         <div>
-          <p className="eyebrow mb-5">For South Florida businesses</p>
+          <p className="eyebrow mb-5">For growing businesses</p>
           <h1 className="text-4xl font-light leading-[1.05] tracking-[-0.03em] md:text-6xl">
-            Know what&apos;s happening in your business,{" "}
-            <span className="text-accent">without digging.</span>
+            AI-powered business intelligence{" "}
+            <span className="text-accent">for companies without a data team.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            We keep an eye on your cash, sales and customers, tell you what changed and handle the follow-up. The big decisions stay yours.
+            Every morning, a plain-English read on your cash, sales and customers: what changed, why it matters and what to do next.
           </p>
           <div className="mt-8">
             <ReviewButton />
@@ -171,6 +181,8 @@ export default function Home() {
           </div>
         </section>
       </Reveal>
+
+      <UnderTheHood hood={homeHood} />
 
       <Reveal>
         <section className="mx-auto max-w-6xl px-6 py-24">

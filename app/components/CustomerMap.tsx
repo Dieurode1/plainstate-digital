@@ -658,7 +658,7 @@ export function CustomerMap() {
               <g className="map-scan" pointerEvents="none">
                 <rect x={L - 14} y={T} width={28} height={H - T - B} fill="url(#map-scan-glow)" />
                 <line x1={L} x2={L} y1={T} y2={H - B} stroke="#19c2b5" strokeWidth={1.5} />
-                <text x={L + 6} y={T + 10} fontSize={f(10)} className="font-mono" fill="#0e9c93">SORTING</text>
+                <text x={L + 6} y={T + 10} fontSize={f(10)} className="font-mono" fill="#0e9c93">AI SORTING</text>
               </g>
             )}
 

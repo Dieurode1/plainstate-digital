@@ -3,17 +3,17 @@ import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import { CustomerMap } from "../../components/CustomerMap";
 
 export const metadata: Metadata = {
-  title: "Reporting and forecasting | Plainstate Digital",
+  title: "Business intelligence | Plainstate Digital",
   description:
-    "Your business is full of patterns. We sort every customer by value and habit, spot trends early, tell you what's coming and answer your questions in plain English.",
+    "AI-powered business intelligence built on your own numbers: every customer sorted by value and habit, trends spotted early, what's coming next and answers in plain English.",
 };
 
 const content: ServiceContent = {
-  eyebrow: "Reporting and forecasting",
+  eyebrow: "Business intelligence",
   title: "Your business is full of patterns.",
   titleAccent: "We find them for you.",
   intro:
-    "It sorts every customer by value and habit, spots trends while there's still time to act, tells you what's coming next and answers your questions in plain English.",
+    "AI built on your own numbers sorts every customer by value and habit, spots trends while there's still time to act, tells you what's coming next and answers your questions in plain English.",
   outcomes: [
     {
       title: "Know who your customers really are",
@@ -33,6 +33,14 @@ const content: ServiceContent = {
     },
   ],
   story: <CustomerMap />,
+  hood: {
+    title: "AI models, working on your own sales and customers.",
+    points: [
+      { title: "Pattern finding", body: "AI models group every customer by what they spend, how often they buy and how that's changing." },
+      { title: "Forecasting", body: "Each forecast is rebuilt as new invoices and payments land, with your seasons taken into account." },
+      { title: "Plain-English questions", body: "A language model turns your question into the right lookup and writes the answer back in plain English." },
+    ],
+  },
   weekTitle: "A week with your numbers watched.",
   week: [
     {

@@ -18,9 +18,9 @@ const dmMono = DM_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.plainstatedigital.com"),
-  title: "Plainstate Digital | Clean data, clear numbers, less busywork",
+  title: "Plainstate Digital | AI-powered business intelligence",
   description:
-    "We keep an eye on your cash, sales and customers, tell you what changed and handle the follow-up. Built on your own numbers, for South Florida businesses.",
+    "AI-powered business intelligence for companies without a data team: a plain-English read on your cash, sales and customers, what changed and what to do next.",
   applicationName: "Plainstate Digital",
   openGraph: {
     type: "website",

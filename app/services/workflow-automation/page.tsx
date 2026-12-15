@@ -5,14 +5,14 @@ import DataFlow from "../../components/DataFlow";
 
 export const metadata: Metadata = {
   title: "Workflow automation | Plainstate Digital",
-  description: "We get your systems talking: reading files, matching records, agreeing on what each number means and catching mistakes, so every report starts from one version of the truth.",
+  description: "AI-powered workflow automation that gets your systems talking: reading files, matching records, agreeing on what each number means and catching mistakes, so every report starts from one version of the truth.",
 };
 
 const content: ServiceContent = {
   eyebrow: "Workflow automation",
   title: "Fewer mistakes, faster handoffs",
   titleAccent: "and numbers you can trust.",
-  intro: "Every department already has its own system. We get them talking: reading the files, matching the records, agreeing on what each number means and catching mistakes before they spread. Everything lands in one central place your reports and your team can rely on.",
+  intro: "Every department already has its own system. We get them talking, with AI in the middle reading the files, matching the records, agreeing on what each number means and catching mistakes before they spread. Everything lands in one central place your reports and your team can rely on.",
   outcomes: [
     {
       title: "Enter it once",
@@ -32,6 +32,14 @@ const content: ServiceContent = {
     },
   ],
   story: <DataFlow />,
+  hood: {
+    title: "AI in the middle, not just a pipe.",
+    points: [
+      { title: "It reads, not just copies", body: "Basic connections only move data that's already in neat fields. AI reads the PDFs, emailed orders and notes in between and turns them into fields." },
+      { title: "It judges close calls", body: "A name spelled differently or a vendor with a new address: AI weighs how alike two records are and decides whether they're the same." },
+      { title: "Your fixes become rules", body: "When your team settles a close call, that answer is saved as a rule for next time." },
+    ],
+  },
   weekTitle: "A week with your systems in sync.",
   week: [
     {

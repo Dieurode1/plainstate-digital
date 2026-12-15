@@ -450,7 +450,7 @@ export default function DataFlow() {
               viewBox={`0 0 ${W} ${H}`}
               className="h-auto w-full"
               role="img"
-              aria-label="Six business systems. On the clean side, connected through a matching layer into one central database. On the tangled side, connected by crossing wires with duplicates and conflicting totals."
+              aria-label="Six business systems. On the clean side, connected through an AI matching layer into one central database. On the tangled side, connected by crossing wires with duplicates and conflicting totals."
             >
               <defs>
                 <clipPath id={"clean" + uid}>
@@ -465,7 +465,7 @@ export default function DataFlow() {
                 {cleanPaths(CLEAN)}
                 <rect x={CX} y={CY} width={CW} height={CH} rx={14} fill="#ffffff" stroke={ACCENT} strokeWidth={1.5} />
                 <text x={CX + CW / 2} y={CY + 20} textAnchor="middle" className="font-mono" fontSize={10} letterSpacing={1.6} fill={ACCENT}>
-                  MATCHING LAYER
+                  AI MATCHING
                 </text>
                 {STEPS.map((s, i) => (
                   <g key={s}>
@@ -580,7 +580,7 @@ export default function DataFlow() {
                 pauseUntil.current = performance.now() + 3500;
               }}
               role="img"
-              aria-label="Six business systems. Above the line, connected through a matching layer into one central database. Below the line, a tangle of wires with duplicates and conflicting totals."
+              aria-label="Six business systems. Above the line, connected through an AI matching layer into one central database. Below the line, a tangle of wires with duplicates and conflicting totals."
             >
               <defs>
                 <clipPath id={"mclean" + uid}>
@@ -595,7 +595,7 @@ export default function DataFlow() {
                 {cleanPaths(M_CLEAN)}
                 <rect x={MAX} y={MAY} width={MAW} height={MAH} rx={14} fill="#ffffff" stroke={ACCENT} strokeWidth={1.5} />
                 <text x={MW / 2} y={MAY + 24} textAnchor="middle" className="font-mono" fontSize={10} letterSpacing={1.6} fill={ACCENT}>
-                  MATCHING LAYER
+                  AI MATCHING
                 </text>
                 {STEPS.map((s, i) => {
                   const col = i < 3 ? 0 : 1;

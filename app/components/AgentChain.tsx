@@ -699,7 +699,7 @@ function PhoneRing({
         viewBox={`0 0 ${PW} ${PH}`}
         className="h-auto w-full"
         role="img"
-        aria-label="Seven assistants around one job, passing work to each other"
+        aria-label="Seven AI assistants around one job, passing work to each other"
       >
         {AGENTS.map((a) => (
           <line
@@ -1010,7 +1010,7 @@ export default function AgentChain() {
         <div className="max-w-3xl">
           <p className="eyebrow">The chain reaction</p>
           <h2 className="mt-3 text-3xl font-light tracking-tight text-foreground sm:text-5xl">
-            One job. Seven assistants. <span className="text-accent">Watch them work together.</span>
+            One job. Seven AI assistants. <span className="text-accent">Watch them work together.</span>
           </h2>
           <p className="mt-4 text-lg text-muted">
             Something changes on a job. Pick an event and watch the assistants pass the work along.
@@ -1087,7 +1087,7 @@ export default function AgentChain() {
                   viewBox={`0 0 ${W} ${H}`}
                   className="h-auto w-full"
                   role="img"
-                  aria-label="Seven assistants around one job, reading the builder's information and passing work to each other"
+                  aria-label="Seven AI assistants around one job, reading the builder's information and passing work to each other"
                 >
                   {AGENTS.map((a) => (
                     <line

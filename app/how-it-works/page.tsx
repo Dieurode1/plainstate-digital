@@ -180,7 +180,7 @@ export default function HowItWorksPage() {
         <section className="mx-auto max-w-6xl px-6 py-16">
           <p className="eyebrow">Who does what</p>
           <h2 className="mt-4 max-w-3xl text-[32px] font-light leading-[1.1] tracking-tight text-foreground sm:text-[40px]">
-            You run your business. <span className="text-accent">We handle the tech.</span>
+            You run your business. <span className="text-accent">We handle the AI.</span>
           </h2>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             <div className="glass-card p-6 sm:p-8">

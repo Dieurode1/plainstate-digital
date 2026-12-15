@@ -8,7 +8,7 @@ const buttonClass =
 
 const services = [
   { title: "Data cleanup", body: "Messy files and records, turned into clean, organized data.", href: "/services/data-cleanup" },
-  { title: "Reporting and forecasting", body: "Answers, insights and forecasts from your own numbers.", href: "/services/reporting-and-forecasting" },
+  { title: "Business intelligence", body: "Answers, insights and forecasts from your own numbers.", href: "/services/business-intelligence" },
   { title: "Back-office support", body: "A team that works around the clock, so yours doesn't have to.", href: "/services/back-office-support" },
   { title: "Workflow automation", body: "Fewer mistakes, faster handoffs and numbers you can trust.", href: "/services/workflow-automation" },
 ];

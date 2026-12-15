@@ -6,7 +6,7 @@ import ReadinessCheck from "../../components/ReadinessCheck";
 export const metadata: Metadata = {
   title: "Data cleanup | Plainstate Digital",
   description:
-    "We clean up your data and turn the facts buried in emails, PDFs, invoices and spreadsheets into organized records you can search, sort and total, linked to the right customer and job.",
+    "AI-powered data cleanup: we turn the facts buried in emails, PDFs, invoices and spreadsheets into organized records you can search, sort and total, linked to the right customer and job.",
 };
 
 const content: ServiceContent = {
@@ -14,7 +14,7 @@ const content: ServiceContent = {
   title: "Turn messy files and records",
   titleAccent: "into clean, organized data.",
   intro:
-    "Most of what your business knows is buried in emails, PDFs, invoices, contracts and spreadsheets, and the rest is full of duplicates and gaps. We clean it up, pull the facts into organized records linked to the right customer and job, and show you what you can set up first.",
+    "Most of what your business knows is buried in emails, PDFs, invoices, contracts and spreadsheets, and the rest is full of duplicates and gaps. We clean it up, use AI to pull the facts into organized records linked to the right customer and job, and show you what you can set up first.",
   outcomes: [
     {
       title: "Clean up what you have",
@@ -34,6 +34,14 @@ const content: ServiceContent = {
     },
   ],
   story: <ReadinessCheck />,
+  hood: {
+    title: "AI does the reading. People check the work.",
+    points: [
+      { title: "Reading", body: "AI reads every email, PDF, scan and contract, whatever the layout, and pulls out who, what, how much and when." },
+      { title: "Matching", body: "It recognizes the same customer written three ways and the same date in four formats, and lines them up." },
+      { title: "Checking", body: "Our team spot-checks samples from every batch before anything gets merged." },
+    ],
+  },
   deliverablesTitle: "Clean, organized records you own.",
   deliverablesIntro: "Everything stays in your own accounts, ready for whatever you build next.",
   deliverablesLabel: "What you keep",
