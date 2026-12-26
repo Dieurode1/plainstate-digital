@@ -4,12 +4,12 @@ import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import DataFlow from "../../components/DataFlow";
 
 export const metadata: Metadata = {
-  title: "Workflow automation | Plainstate Digital",
+  title: "Apps that talk to each other | Plainstate Digital",
   description: "AI-powered workflow automation that gets your systems talking: reading files, matching records, agreeing on what each number means and catching mistakes, so every report starts from one version of the truth.",
 };
 
 const content: ServiceContent = {
-  eyebrow: "Workflow automation",
+  eyebrow: "Apps that talk to each other",
   title: "Fewer mistakes, faster handoffs",
   titleAccent: "and numbers you can trust.",
   intro: "Every department already has its own system. We get them talking, with AI in the middle reading the files, matching the records, agreeing on what each number means and catching mistakes before they spread. Everything lands in one central place your reports and your team can rely on.",
@@ -114,8 +114,8 @@ const content: ServiceContent = {
   ],
   faqs: [
     {
-      q: "How is this different from back-office support?",
-      a: "Back-office support takes on roles, like scheduling or billing. Workflow automation is the layer underneath: it keeps information flowing between your systems, clean and in agreement, so everything built on top can rely on it.",
+      q: "How is this different from 24/7 calls and follow-ups?",
+      a: "That service takes on roles, like scheduling or billing. This one is the layer underneath: it keeps information flowing between your systems, clean and in agreement, so everything built on top can rely on it.",
     },
     {
       q: "Our data is a mess. Where do we start?",
@@ -123,7 +123,7 @@ const content: ServiceContent = {
         <>
           Start with{" "}
           <Link href="/services/data-cleanup" className="text-accent underline-offset-2 hover:underline">
-            Data cleanup
+            Clean, organized records
           </Link>
           . It cleans up and organizes what you already have, once. Automation keeps new information arriving clean and organized from then on.
         </>

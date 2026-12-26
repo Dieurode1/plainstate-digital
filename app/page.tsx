@@ -33,26 +33,26 @@ const checklist = [
 const services = [
   {
     n: "01",
-    title: "Data cleanup",
-    body: "Messy files and records, turned into clean, organized data. Duplicates get merged, and the facts buried in emails, PDFs and spreadsheets get pulled into organized records tied to the right customer and job.",
+    title: "Clean, organized records",
+    body: "Pulls customer details out of emails, PDFs and spreadsheets, merges the duplicates and puts them in the CRM you already use.",
     href: "/services/data-cleanup",
   },
   {
     n: "02",
-    title: "Business intelligence",
-    body: "Answers, insights and forecasts from your own numbers. See where cash, sales and customers are heading, and why, before it becomes a surprise.",
+    title: "Sales and cash forecasts",
+    body: "Reads your sales, invoicing and accounting apps and sends you a plain-English heads-up before a slow month hits.",
     href: "/services/business-intelligence",
   },
   {
     n: "03",
-    title: "Back-office support",
-    body: "A team that works around the clock, so yours doesn't have to. Leads answered, invoices out, paperwork chased, and everyone kept in the loop when plans change.",
+    title: <>24/7 calls and <span className="whitespace-nowrap">follow-ups</span></>,
+    body: "Answers after-hours calls on your existing line, books appointments and chases unsigned paperwork.",
     href: "/services/back-office-support",
   },
   {
     n: "04",
-    title: "Workflow automation",
-    body: "Fewer mistakes, faster handoffs and numbers you can trust. Your systems agree on every customer and every total, so reports start from one version of the truth.",
+    title: "Apps that talk to each other",
+    body: "Connects the tools you already pay for, so a closed deal or completed job updates the rest of your apps.",
     href: "/services/workflow-automation",
   },
 ];

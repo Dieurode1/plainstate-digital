@@ -4,13 +4,13 @@ import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import ReadinessCheck from "../../components/ReadinessCheck";
 
 export const metadata: Metadata = {
-  title: "Data cleanup | Plainstate Digital",
+  title: "Clean, organized records | Plainstate Digital",
   description:
     "AI-powered data cleanup: we turn the facts buried in emails, PDFs, invoices and spreadsheets into organized records you can search, sort and total, linked to the right customer and job.",
 };
 
 const content: ServiceContent = {
-  eyebrow: "Data cleanup",
+  eyebrow: "Clean, organized records",
   title: "Turn messy files and records",
   titleAccent: "into clean, organized data.",
   intro:
@@ -126,12 +126,12 @@ const content: ServiceContent = {
       a: "No. You give us view-only access through your own accounts, and you can turn it off any time.",
     },
     {
-      q: "How is this different from workflow automation?",
+      q: "How is this different from \"Apps that talk to each other\"?",
       a: (
         <>
-          Data cleanup is the one-time project: cleaning up and organizing what you already have.{" "}
+          This is the one-time project: cleaning up and organizing what you already have.{" "}
           <Link href="/services/workflow-automation" className="text-accent underline-offset-2 hover:underline">
-            Workflow automation
+            Apps that talk to each other
           </Link>{" "}
           keeps new emails and documents arriving organized from then on.
         </>

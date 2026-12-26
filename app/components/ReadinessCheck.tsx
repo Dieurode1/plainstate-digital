@@ -159,7 +159,7 @@ const STAGES = [
 const PROJECTS: Project[] = [
   {
     name: "Always-on front desk",
-    service: "Back-office support",
+    service: "24/7 calls and follow-ups",
     href: "/services/back-office-support",
     does: "Answers calls and texts and books visits from one clean customer list.",
     needs: 1,
@@ -167,7 +167,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Weekly cash outlook",
-    service: "Business intelligence",
+    service: "Sales and cash forecasts",
     href: "/services/business-intelligence",
     does: "What's coming in and going out over the next eight weeks.",
     needs: 2,
@@ -175,7 +175,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Customer health check",
-    service: "Business intelligence",
+    service: "Sales and cash forecasts",
     href: "/services/business-intelligence",
     does: "Which customers are growing, slipping or coming up for renewal.",
     needs: 2,
@@ -183,7 +183,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Renewal follow-up",
-    service: "Back-office support",
+    service: "24/7 calls and follow-ups",
     href: "/services/back-office-support",
     does: "Reaches out before a maintenance plan lapses, with the customer's history in hand.",
     needs: 2,

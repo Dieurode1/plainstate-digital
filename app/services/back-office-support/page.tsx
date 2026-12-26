@@ -3,12 +3,12 @@ import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import AgentChain from "../../components/AgentChain";
 
 export const metadata: Metadata = {
-  title: "Back-office support | Plainstate Digital",
+  title: "24/7 calls and follow-ups | Plainstate Digital",
   description: "AI assistants that answer leads, keep the schedule straight, get invoices out and chase paperwork, so nothing falls through the cracks.",
 };
 
 const content: ServiceContent = {
-  eyebrow: "Back-office support",
+  eyebrow: "24/7 calls and follow-ups",
   title: "A team that works around the clock,",
   titleAccent: "so yours doesn't have to.",
   intro: "Think of it as AI assistants for the work that eats your nights and weekends: answering new leads, keeping the schedule straight, getting invoices out and chasing paperwork. Each assistant owns its piece, and when plans change, they keep each other in the loop. It's more capacity without more payroll. You get a short summary and only the calls that need you.",

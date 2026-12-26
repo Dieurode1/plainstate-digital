@@ -3,13 +3,13 @@ import { ServicePage, type ServiceContent } from "../../components/ServicePage";
 import { CustomerMap } from "../../components/CustomerMap";
 
 export const metadata: Metadata = {
-  title: "Business intelligence | Plainstate Digital",
+  title: "Sales and cash forecasts | Plainstate Digital",
   description:
     "AI-powered business intelligence built on your own numbers: every customer sorted by value and habit, trends spotted early, what's coming next and answers in plain English.",
 };
 
 const content: ServiceContent = {
-  eyebrow: "Business intelligence",
+  eyebrow: "Sales and cash forecasts",
   title: "Your business is full of patterns.",
   titleAccent: "We find them for you.",
   intro:

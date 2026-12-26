@@ -7,10 +7,10 @@ const buttonClass =
   "inline-block rounded-md bg-accent px-6 py-3 text-[15px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:opacity-90";
 
 const services = [
-  { title: "Data cleanup", body: "Messy files and records, turned into clean, organized data.", href: "/services/data-cleanup" },
-  { title: "Business intelligence", body: "Answers, insights and forecasts from your own numbers.", href: "/services/business-intelligence" },
-  { title: "Back-office support", body: "A team that works around the clock, so yours doesn't have to.", href: "/services/back-office-support" },
-  { title: "Workflow automation", body: "Fewer mistakes, faster handoffs and numbers you can trust.", href: "/services/workflow-automation" },
+  { title: "Clean, organized records", body: "Customer details pulled out of emails, PDFs and spreadsheets.", href: "/services/data-cleanup" },
+  { title: "Sales and cash forecasts", body: "A plain-English heads-up before a slow month hits.", href: "/services/business-intelligence" },
+  { title: "24/7 calls and follow-ups", body: "After-hours calls answered on your existing line.", href: "/services/back-office-support" },
+  { title: "Apps that talk to each other", body: "Update one, and the rest of your apps follow.", href: "/services/workflow-automation" },
 ];
 
 const links = [

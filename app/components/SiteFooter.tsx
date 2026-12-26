@@ -4,10 +4,10 @@ const columns = [
   {
     title: "Services",
     links: [
-      { label: "Data cleanup", href: "/services/data-cleanup" },
-      { label: "Business intelligence", href: "/services/business-intelligence" },
-      { label: "Back-office support", href: "/services/back-office-support" },
-      { label: "Workflow automation", href: "/services/workflow-automation" },
+      { label: "Clean, organized records", href: "/services/data-cleanup" },
+      { label: "Sales and cash forecasts", href: "/services/business-intelligence" },
+      { label: "24/7 calls and follow-ups", href: "/services/back-office-support" },
+      { label: "Apps that talk to each other", href: "/services/workflow-automation" },
     ],
   },
   {
