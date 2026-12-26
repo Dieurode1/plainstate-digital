@@ -199,3 +199,9 @@ html { scroll-behavior: smooth; }
   70%, 100% { box-shadow: 0 0 0 7px rgba(25, 194, 181, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .brand-dot { animation: none; } }
+
+/* hero call: sound bars that move while someone is speaking */
+.call-bar { width: 3px; height: 100%; border-radius: 3px; transform: scaleY(.14); transition: transform .4s ease, background-color .3s ease; }
+.call-bar.is-talking { animation: call-bar .9s ease-in-out infinite alternate; }
+@keyframes call-bar { from { transform: scaleY(.16); } to { transform: scaleY(var(--h)); } }
+@media (prefers-reduced-motion: reduce) { .call-bar { animation: none; transition: none; } }

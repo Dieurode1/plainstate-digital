@@ -2,335 +2,186 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const sources = ["Bank", "Invoices", "Sales", "Customers"];
-const tags = ["Risk", "Opportunity", "Needs your OK"];
+// A sample after-hours call: the receptionist answers, books the consult, then shows the next morning.
+type Line = { who: "ai" | "caller"; text: string };
 
-const briefings = [
-  {
-    time: "7:02 AM",
-    lines: [
-      "Cash dips below payroll in about 3 weeks if the overdue invoices stay unpaid.",
-      "Tuesday's website lead from Boca still hasn't had a callback.",
-      "Friendly reminders drafted for 4 overdue invoices, $18,400 total.",
-    ],
-  },
-  {
-    time: "10:15 AM",
-    lines: [
-      "Delivery costs are up 14% this month, mostly from Friday rush orders.",
-      "Repeat customers are ordering more often than last quarter.",
-      "Thank-you notes drafted for 12 repeat customers, with a reorder link.",
-    ],
-  },
-  {
-    time: "1:40 PM",
-    lines: [
-      "Three regular customers haven't placed an order in 45 days.",
-      "Website leads are up 31% since the new service page went live.",
-      "Check-in emails drafted for the 3 quiet customers.",
-    ],
-  },
+const LINES: Line[] = [
+  { who: "ai", text: "Dr. Lane's office, this is the AI receptionist. How can I help?" },
+  { who: "caller", text: "Hi, it's Dana. I'd like a rhinoplasty consult." },
+  { who: "ai", text: "Of course. I have Thursday at 2:00 or 3:30. Which works better?" },
+  { who: "caller", text: "3:30 is great. It's my first visit." },
+  { who: "ai", text: "You're all set for Thursday at 3:30. We'll see you then." },
 ];
 
-const CYCLE_MS = 9000;
+const MORNING = [
+  { n: "6", title: "calls answered", note: "None went to voicemail" },
+  { n: "3", title: "consults booked", note: "Already on your calendar" },
+  { n: "1", title: "passed to your on-call staff", note: "A patient with a question after surgery" },
+];
+
+const TICK = 100;
+const ANSWER = 1300;
+const WORD = 115;
+
+const script = LINES.reduce<{ who: Line["who"]; words: string[]; start: number; end: number }[]>((all, line) => {
+  const words = line.text.split(" ");
+  const start = all.length ? all[all.length - 1].end + 520 : 1500;
+  return [...all, { who: line.who, words, start, end: start + 120 + words.length * WORD }];
+}, []);
+
+const BOOKED = script[script.length - 1].end + 520;
+const NEXT_MORNING = BOOKED + 3200;
+const REPLAY = NEXT_MORNING + 6000;
+
+const facts = [
+  { label: "Patient", value: "Dana, new patient", at: script[3].end },
+  { label: "Interested in", value: "Rhinoplasty consult", at: script[1].end },
+  { label: "Appointment", value: "Thursday, 3:30 PM", at: script[4].end - 500 },
+];
+
+const bars = Array.from({ length: 19 }, (_, i) => ({
+  height: Number((0.35 + 0.6 * Math.sin(((i + 1) / 20) * Math.PI)).toFixed(2)),
+  delay: `${((i * 7) % 11) * -0.17}s`,
+}));
 
 export function HeroVisual() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const tiltRef = useRef<HTMLDivElement>(null);
-  const glareRef = useRef<HTMLDivElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const activeRef = useRef(true);
-  const [paused, setPaused] = useState(false);
-  const [step, setStep] = useState(0);
-  const [updating, setUpdating] = useState(true);
-  const [time, setTime] = useState<string | null>(null);
-  const [lineSet, setLineSet] = useState([0, 0, 0]);
-  const [lineOn, setLineOn] = useState([false, false, false]);
+  const [time, setTime] = useState(0);
 
-  // Pause when scrolled off screen or the tab is hidden
   useEffect(() => {
     const el = rootRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const still = setTimeout(() => setTime(BOOKED), 0);
+      return () => clearTimeout(still);
+    }
+    // Only plays while it's on screen and the tab is open
     let onScreen = true;
-    const update = () => {
-      const active = onScreen && document.visibilityState === "visible";
-      activeRef.current = active;
-      setPaused(!active);
-    };
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        onScreen = entry.isIntersecting;
-        update();
-      },
-      { threshold: 0.1 }
-    );
-    if (el) io.observe(el);
-    document.addEventListener("visibilitychange", update);
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    });
+    io.observe(el);
+    const timer = setInterval(() => {
+      if (onScreen && !document.hidden) setTime((t) => (t >= REPLAY ? 0 : t + TICK));
+    }, TICK);
     return () => {
       io.disconnect();
-      document.removeEventListener("visibilitychange", update);
+      clearInterval(timer);
     };
   }, []);
 
+  const booked = time >= BOOKED;
+  const morning = time >= NEXT_MORNING;
+
+  // The network behind the hero lights up when the consult is booked
   useEffect(() => {
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const at = (ms: number, fn: () => void) => {
-      timers.push(setTimeout(fn, ms));
-    };
-    const setOne = (i: number, value: boolean) =>
-      setLineOn((on) => on.map((v, j) => (j === i ? value : v)));
+    if (booked) window.dispatchEvent(new Event("briefing:update"));
+  }, [booked]);
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      at(0, () => {
-        setStep(2);
-        setUpdating(false);
-        setTime(briefings[0].time);
-        setLineOn([true, true, true]);
-      });
-      return () => timers.forEach(clearTimeout);
-    }
-
-    // Opening: sources appear, lines draw, first briefing lands
-    at(150, () => setStep(1));
-    at(700, () => setStep(2));
-    at(2600, () => {
-      setUpdating(false);
-      setTime(briefings[0].time);
-    });
-    [2600, 3300, 4000].forEach((ms, i) => at(ms, () => setOne(i, true)));
-
-    // Then keep refreshing, one line at a time (only while visible)
-    let current = 0;
-    const cycle = (delay: number) => {
-      at(delay, () => {
-        if (!activeRef.current) {
-          cycle(1000);
-          return;
-        }
-        const next = (current + 1) % briefings.length;
-        current = next;
-        setUpdating(true);
-        window.dispatchEvent(new Event("briefing:update"));
-        at(1200, () => {
-          setUpdating(false);
-          setTime(briefings[next].time);
-        });
-        [0, 1, 2].forEach((i) => {
-          at(1200 + i * 700, () => setOne(i, false));
-          at(1650 + i * 700, () => {
-            setLineSet((s) => s.map((v, j) => (j === i ? next : v)));
-            setOne(i, true);
-          });
-        });
-        cycle(CYCLE_MS);
-      });
-    };
-    cycle(4000 + CYCLE_MS);
-
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  // 2.5D: tilt the arch contents toward the mouse, with a soft light (desktop only)
-  useEffect(() => {
-    const root = rootRef.current;
-    const layer = tiltRef.current;
-    const glare = glareRef.current;
-    if (!root || !layer) return;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduce) return;
-
-    let tx = 0;
-    let ty = 0;
-    let cx = 0;
-    let cy = 0;
-    let raf = 0;
-
-    const tick = () => {
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
-      layer.style.transform = `rotateX(${(-cy * 5).toFixed(2)}deg) rotateY(${(cx * 6).toFixed(2)}deg)`;
-      raf = Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(tick) : 0;
-    };
-    const kick = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-
-    const move = (e: PointerEvent) => {
-      const r = root.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      tx = Math.max(-1, Math.min(1, (x - 0.5) * 2));
-      ty = Math.max(-1, Math.min(1, (y - 0.5) * 2));
-      const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
-      if (glare) {
-        glare.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
-        glare.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
-        glare.style.opacity = inside ? "1" : "0";
-      }
-      kick();
-    };
-    const leave = () => {
-      tx = 0;
-      ty = 0;
-      if (glare) glare.style.opacity = "0";
-      kick();
-    };
-
-    window.addEventListener("pointermove", move);
-    document.addEventListener("pointerleave", leave);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-
-  // Scroll exit: the arch tilts back while the briefing card lifts toward you and fades
-  useEffect(() => {
-    const root = rootRef.current;
-    const card = cardRef.current;
-    if (!root || !card) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    root.style.transformOrigin = "50% 100%";
-    let raf = 0;
-
-    const update = () => {
-      raf = 0;
-      const r = root.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, -r.top / (r.height * 0.9)));
-      if (p === 0) {
-        root.style.transform = "";
-        card.style.translate = "";
-        card.style.opacity = "";
-        return;
-      }
-      const e = p * p * (3 - 2 * p);
-      root.style.transform = `perspective(1100px) rotateX(${(e * 10).toFixed(2)}deg) translateY(${(e * 24).toFixed(1)}px) scale(${(1 - e * 0.05).toFixed(3)})`;
-      card.style.translate = `0 ${(-e * 40).toFixed(1)}px ${(45 + e * 90).toFixed(1)}px`;
-      card.style.opacity = (1 - e * 0.85).toFixed(3);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    update();
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  const streaming = step >= 2;
+  const speaker = script.find((l) => time >= l.start && time < l.end + 150)?.who;
+  const heading = morning
+    ? "The next morning"
+    : booked
+      ? "Call handled"
+      : time < script[0].start
+        ? "Incoming call"
+        : time < script[1].start
+          ? "AI receptionist is speaking"
+          : [...script].reverse().find((l) => time >= l.start)?.who === "caller"
+            ? "Dana is speaking"
+            : "AI receptionist is speaking";
+  const clock = booked
+    ? "Call ended"
+    : time < ANSWER
+      ? "Ringing"
+      : `0:${String(Math.floor((time - ANSWER) / 1000)).padStart(2, "0")}`;
+  const show = (on: boolean) => (on ? "opacity-100" : "opacity-0");
 
   return (
     <div
       ref={rootRef}
-      className={`relative min-h-[460px] overflow-hidden [perspective:900px] rounded-t-[200px] rounded-b-xl bg-accent-tint/50 ring-1 ring-white/60 backdrop-blur-[5px] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_30px_60px_-30px_rgba(11,122,118,0.35)] ${
-        paused ? "is-paused" : ""
-      }`}
+      role="img"
+      aria-label="Sample: an AI receptionist at a plastic surgery office answers a call at 9:42 PM and books a consult for Thursday at 3:30 PM. The next morning shows 6 calls answered, 3 consults booked and 1 passed to on-call staff."
+      className="mx-auto w-full max-w-[492px] rounded-b-xl rounded-t-[200px] bg-accent-tint/50 px-4 pb-5 pt-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_30px_60px_-30px_rgba(11,122,118,0.35)] ring-1 ring-white/60 lg:px-7 lg:pb-7 lg:pt-11"
     >
-      <div
-        ref={glareRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
-        style={{ background: "radial-gradient(420px circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,0.5), transparent 60%)" }}
-      />
-      <div ref={tiltRef} className="relative flex min-h-[460px] flex-col px-5 pb-5 pt-24 transform-3d will-change-transform sm:px-8 sm:pb-8">
-        <div className="grid grid-cols-4 gap-2 translate-z-[30px]">
-          {sources.map((name, i) => (
-            <div
-              key={name}
-              className={`src-pill flex items-center justify-center gap-1.5 rounded-md border bg-white/80 px-1.5 py-2 font-mono text-[11px] ${
-                step >= 1 ? "is-on" : ""
-              } ${streaming && updating ? "border-accent text-accent" : "border-white text-foreground"}`}
-              style={{ transitionDelay: `${i * 90}ms` }}
-            >
-              <span className={`h-1.5 w-1.5 rounded-full ${time ? "bg-live" : "bg-line"}`} />
-              {name}
-            </div>
+      <div className="flex h-24 flex-col items-center gap-2 text-center">
+        <div className="flex h-[34px] items-center gap-1">
+          {bars.map((b, i) => (
+            <span
+              key={i}
+              className={`call-bar ${speaker ? "is-talking" : ""} ${speaker === "caller" ? "bg-live" : "bg-accent"}`}
+              style={{ "--h": b.height, animationDelay: b.delay } as React.CSSProperties}
+            />
           ))}
         </div>
+        <p className="text-[15px] font-medium leading-snug">{heading}</p>
+        <p className="font-mono text-[11px] text-muted">{morning ? "Your office opens" : "9:42 PM · office closed"}</p>
+      </div>
 
-        <svg viewBox="0 0 400 80" preserveAspectRatio="none" className="h-14 w-full translate-z-[15px]" aria-hidden="true">
-          {sources.map((name, i) => {
-            const x = 50 + i * 100;
-            const d = `M ${x} 0 C ${x} 45, 200 35, 200 80`;
-            return (
-              <g key={name}>
-                <path
-                  d={d}
-                  pathLength={1}
-                  fill="none"
-                  stroke="var(--accent)"
-                  strokeOpacity={0.35}
-                  strokeWidth={1.2}
-                  className={`wire ${streaming ? "is-on" : ""}`}
-                  style={{ transitionDelay: `${i * 120}ms` }}
-                />
-                <path
-                  d={d}
-                  pathLength={1}
-                  fill="none"
-                  stroke="var(--live)"
-                  strokeWidth={2.4}
-                  strokeLinecap="round"
-                  className={`wire-flow ${streaming ? "is-on" : ""} ${updating ? "is-busy" : ""}`}
-                  style={{ animationDelay: `${i * -0.45}s` }}
-                />
-              </g>
-            );
-          })}
-        </svg>
-
-        <div ref={cardRef} className={`glass-card brief-card p-5 translate-z-[45px] ${streaming ? "is-on" : ""}`}>
-          <div className="flex items-center justify-between gap-3">
-            <span className="eyebrow">Live briefing</span>
-            <span className="flex items-center gap-2 font-mono text-[11px] text-muted">
-              {updating ? (
-                <>
-                  <span className="flex gap-1" aria-hidden="true">
-                    <span className="thinking-dot inline-block" />
-                    <span className="thinking-dot inline-block" />
-                    <span className="thinking-dot inline-block" />
-                  </span>
-                  {time ? "New data coming in" : "Reading 4 sources"}
-                </>
-              ) : (
-                <>
-                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-live" aria-hidden="true" />
-                  Updated {time}
-                </>
-              )}
-            </span>
-          </div>
-
-          <ul className="mt-4 space-y-3">
-            {tags.map((tag, i) => (
-              <li
-                key={tag}
-                className={`brief-line flex gap-3 border-t border-line pt-3 ${lineOn[i] ? "is-on" : ""}`}
+      {/* Both screens share one spot, so the card never changes size */}
+      <div className="glass-card grid p-[18px]">
+        <div className={`col-start-1 row-start-1 transition-opacity duration-500 ${show(!morning)}`}>
+          <CardTop title="AI receptionist" status={clock} />
+          <div className="mt-3 space-y-[7px]">
+            {script.map((l, i) => (
+              <p
+                key={i}
+                className={`w-fit max-w-[88%] rounded-[10px] px-[11px] py-[7px] text-[13.5px] leading-[1.38] transition-opacity duration-300 ${
+                  l.who === "ai" ? "rounded-bl-[3px] bg-accent-tint/55" : "ml-auto rounded-br-[3px] bg-foreground/[0.055]"
+                } ${show(time >= l.start)}`}
               >
-                <span
-                  className={`mt-0.5 flex w-[6.5rem] shrink-0 self-start justify-center whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
-                    tag === "Needs your OK" ? "bg-accent text-white" : "bg-accent-tint/60 text-accent"
-                  }`}
-                >
-                  {tag}
-                </span>
-                <p className="text-[14px] leading-snug text-foreground">
-                  {briefings[lineSet[i]].lines[i]}
-                </p>
-              </li>
+                {l.words.map((w, j) => (
+                  <span key={j} className={`transition-opacity duration-200 ${show(time >= l.start + 120 + j * WORD)}`}>
+                    {w}{" "}
+                  </span>
+                ))}
+              </p>
             ))}
-          </ul>
-
-          <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-            Sample briefing
+          </div>
+          <div className="mt-4 space-y-1.5 border-t border-line pt-3 text-[13.5px]">
+            {facts.map((f) => (
+              <p key={f.label} className="flex justify-between gap-4">
+                <span className="text-muted">{f.label}</span>
+                <span className={`font-medium transition-opacity duration-500 ${show(time >= f.at)}`}>{f.value}</span>
+              </p>
+            ))}
+          </div>
+          <p className={`mt-3 rounded-[7px] bg-accent px-3 py-2 text-center text-[13.5px] font-medium text-white transition-opacity duration-500 ${show(booked)}`}>
+            Consult booked on your calendar
           </p>
         </div>
+
+        <div className={`col-start-1 row-start-1 flex flex-col transition-opacity duration-500 ${show(morning)}`}>
+          <CardTop title="While you were closed" status="8:00 AM" />
+          <div className="mt-3 flex flex-1 flex-col">
+            {MORNING.map((m) => (
+              <div key={m.title} className="flex flex-1 items-center gap-4 border-t border-line">
+                <span className="w-11 shrink-0 text-[42px] font-light tracking-[-0.03em] text-accent">{m.n}</span>
+                <span className="text-[15px] leading-snug">
+                  {m.title}
+                  <span className="block text-[13px] text-muted">{m.note}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+
+      <p className="mt-3.5 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+        Sample plastic surgery office
+      </p>
+    </div>
+  );
+}
+
+function CardTop({ title, status }: { title: string; status: string }) {
+  return (
+    <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+      <span className="eyebrow">{title}</span>
+      <span className="flex items-center gap-1.5 font-mono text-[11px] text-muted">
+        <span className="h-1.5 w-1.5 rounded-full bg-live" />
+        {status}
+      </span>
     </div>
   );
 }
