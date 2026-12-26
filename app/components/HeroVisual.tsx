@@ -168,7 +168,7 @@ export function HeroVisual() {
       </div>
 
       <p className="mt-3.5 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-        Sample plastic surgery office
+        Plastic surgery office
       </p>
     </div>
   );
