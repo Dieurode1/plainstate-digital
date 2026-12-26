@@ -12,7 +12,7 @@ import Reveal from "./components/Reveal";
 import { UnderTheHood } from "./components/UnderTheHood";
 
 const homeHood = {
-  title: "Under all of it, there's AI built around your business.",
+  title: "Behind all of it, AI that reads, checks and learns.",
   intro: "It runs in the background of the apps you already use. Here's what it's doing.",
   points: [
     { title: "Reads what people used to retype", body: "Emails, PDFs, invoices and spreadsheets get read and turned into organized records, so nobody copies numbers from one screen to another." },
@@ -57,21 +57,23 @@ const services = [
 
 const steps = [
   { n: "01", title: "Review", body: "A free 30-minute call about how you run your numbers today. You leave knowing where we'd help most and what it's worth to you." },
-  { n: "02", title: "Plan", body: "If there's a fit, we start with your biggest win, priced and scheduled before any work begins. Then we build on it." },
-  { n: "03", title: "Build", body: "We build it on your real numbers and agree on what each one means, so revenue is revenue everywhere. You see it working before it goes live." },
+  { n: "02", title: "Plan", body: "If there's a fit, we start with your biggest win and show you which tools we'd use. You get the price and the schedule before any work begins." },
+  { n: "03", title: "Set up", body: "We connect it to the systems you already use and test it on your real work. You see it working before it goes live." },
   { n: "04", title: "Support", body: "We keep it running, fix anything that breaks, and keep tuning it based on how your team actually uses it." },
 ];
 
 const faqs = [
-  { q: "Is my data safe? Who can see it?", a: "Your data stays in accounts set up in your name. Only the small team that builds and maintains your systems can get in, and we keep that list short." },
-  { q: "How is this different from the AI chatbots I already use?", a: "Those know the internet. This knows your business. It works from your own numbers, uses your definitions and shows where every answer came from." },
-  { q: "Do I need to be technical?", a: "No. If you can ask a question in an email, you can use what we build. We handle the setup and the upkeep." },
+  { q: "Do you build the AI yourselves?", a: "Only when we need to. If a good tool already does the job, we set that up. If nothing fits, we build the missing piece." },
+  { q: "Is my data safe? Who can see it?", a: "Your data stays yours. On our side, only the small team that runs your systems can get in, and you'll know which tools handle your data before anything starts." },
+  { q: "How is this different from the AI chatbots I already use?", a: "Those know the internet. This is set up around your business: your numbers, your customers and your rules." },
+  { q: "Do I need to be technical?", a: "No. If you can ask a question in an email, you can use it. Setup and upkeep are on us." },
   { q: "Will it work with the software I already use?", a: "Usually, yes. Most accounting, sales and payment tools can be connected, and we'll check yours on the review call." },
-  { q: "What if our data is a mess?", a: "That's normal, and it's where we start. We clean up and organize what you have before anything gets built, so everything on top works from records you can trust." },
-  { q: "What does it cost?", a: "It depends on what we build, so every project is scoped after the free review. You'll know the price before anything starts." },
-  { q: "Who fixes it if something breaks?", a: "We do. We keep an eye on everything we build and fix problems as they come up." },
-  { q: "Is the review really free?", a: "Yes. It's thirty minutes, and if there's nothing worth building, we'll tell you." },
-  { q: "What if it gets something wrong?", a: "Every answer shows where it came from, and anything outside the limits you set comes to you first. If something looks off, we fix it." },
+  { q: "What if our data is a mess?", a: "That's normal, and it's where we start. We clean up and organize what you have first, so everything after that works from records you can trust." },
+  { q: "What does it cost?", a: "It depends on what you need. You'll see our price and the cost of any tools in writing before anything starts." },
+  { q: "Do you get paid by the companies you recommend?", a: "By some of them, yes. We'll always tell you which ones before you decide." },
+  { q: "Who fixes it if something breaks?", a: "We do. We keep an eye on everything we set up. If the problem is with one of the tools, we call them so you don't have to." },
+  { q: "Is the review really free?", a: "Yes. It's thirty minutes, and if you don't need us, we'll say so." },
+  { q: "What if it gets something wrong?", a: "Anything outside the limits you set comes to you first. If something looks off, tell us and we'll fix it." },
   { q: "Will this replace anyone on my team?", a: "No. It takes the repetitive work off their plate so they can spend more time on customers and growing the business." },
 ];
 
@@ -116,11 +118,11 @@ export default function Home() {
         <div>
           <p className="eyebrow mb-5">For growing businesses</p>
           <h1 className="text-4xl font-light leading-[1.05] tracking-[-0.03em] md:text-6xl">
-            AI-powered business intelligence{" "}
-            <span className="text-accent">for companies without a data team.</span>
+            AI that fits your business.{" "}
+            <span className="text-accent">We take care of the rest.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Every morning, a plain-English read on your cash, sales and customers: what changed, why it matters and what to do next.
+            From answering leads to watching your cash, we find the right tools, connect them to what you already use and keep them running.
           </p>
           <div className="mt-8">
             <ReviewButton />
@@ -190,12 +192,11 @@ export default function Home() {
             <div>
               <p className="eyebrow">Ownership</p>
               <h2 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">
-                You own your data and your accounts.
+                You own your data.
               </h2>
             </div>
             <p className="text-[17px] leading-relaxed text-muted">
-              We build it, run it and keep it working. Everything is set up in accounts with your
-              name on them.
+              Every file and record stays yours. If we ever part ways, it goes with you.
             </p>
           </div>
         </section>
@@ -251,7 +252,7 @@ export default function Home() {
           <NetworkField tone="deep" contained />
             <p className="eyebrow mb-5">Start here</p>
             <h2 className="mx-auto max-w-3xl text-3xl font-light leading-[1.1] tracking-[-0.03em] md:text-5xl">
-              See what your numbers have been trying to tell you.
+              Let&apos;s see what AI could do for your business.
             </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted">Thirty minutes. A clear picture of where we&apos;d help most.</p>
             <div className="mt-10 flex justify-center">

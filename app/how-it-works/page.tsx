@@ -28,13 +28,13 @@ const steps = [
     n: "03",
     when: "You decide",
     title: "A plan you can say yes to",
-    body: "What we'll build first, how long it takes and what it costs, in writing. Nothing starts until you agree.",
+    body: "What we'd start with, which tools we'd use, how long it takes and what it costs, all in writing. Nothing starts until you agree.",
   },
   {
     n: "04",
-    when: "We build",
-    title: "Your first win, built",
-    body: "Built on your own numbers and the systems you already use. You see it working before anything else gets added.",
+    when: "We set it up",
+    title: "Your first win, up and running",
+    body: "Connected to the systems you already use and tested on your real work. You see it working before anything else gets added.",
   },
   {
     n: "05",
@@ -57,7 +57,7 @@ const bring = [
 ];
 
 const handle = [
-  "Building it",
+  "Choosing and setting up the tools",
   "Connecting your systems",
   "Running and maintaining it",
   "A trail of everything it does",
@@ -208,7 +208,7 @@ export default function HowItWorksPage() {
           </div>
           <p className="mt-6 flex items-center gap-2 text-[15px] text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Your data and your accounts stay yours.
+            Your data stays yours.
           </p>
         </section>
       </Reveal>
