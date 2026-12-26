@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 type Tile = { name: string; detail: string; value: string; sx: number; sy: number; r: number; tag?: boolean };
 
 const tiles: Tile[] = [
-  { name: "Bank", detail: "Cash on hand", value: "$84,300", sx: 40, sy: 18, r: -6 },
+  { name: "Accounting", detail: "Cash on hand", value: "$84,300", sx: 40, sy: 18, r: -6 },
   { name: "Invoices", detail: "Revenue this month", value: "$48,210", sx: 70, sy: 30, r: 5, tag: true },
   { name: "Point of sale", detail: "Orders today", value: "38", sx: 86, sy: 40, r: 4 },
   { name: "Customer list", detail: "Active customers", value: "1,204", sx: 64, sy: 70, r: -4 },
@@ -411,7 +411,7 @@ export function BusinessToday() {
           Your numbers live in a pile of apps. <span className="text-accent">We pull them into one view.</span>
         </h2>
         <p className="mt-5 text-[17px] leading-relaxed text-muted">
-          Your bank says one thing, your invoices say another, and the spreadsheet you update on Sundays says a third. We
+          Your accounting software says one thing, your invoices say another, and the spreadsheet you update on Sundays says a third. We
           pull them together, check them against each other and tell you which number to trust, and why.
         </p>
       </div>

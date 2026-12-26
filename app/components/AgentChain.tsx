@@ -176,7 +176,7 @@ const EVENTS: ChainEvent[] = [
   },
   {
     label: "Draw due Friday",
-    trigger: "The next draw request is due to the bank on Friday.",
+    trigger: "The next draw request is due to the lender on Friday.",
     steps: [
       { agent: "billing", from: "sitelog", time: "Tue 9:00 AM", reads: ["books", "contracts"], tag: "logs", text: "Pulled this month's site logs and approved changes. Draw total: $62,400." },
       { agent: "billing", time: "Tue 9:04 AM", reads: ["contracts"], text: "Checked it against the contract. One change is missing its signed copy.", why: {"q": "Why not send it now?", "options": [{"label": "Send it Tuesday as is", "note": "a missing signature is a common reason draws get sent back", "chosen": false}, {"label": "Fix it, send Thursday", "note": "still a day early, and right the first time", "chosen": true}]} },
@@ -190,7 +190,7 @@ const EVENTS: ChainEvent[] = [
       { value: 1, label: "error caught" },
       { value: 1, suffix: " day", label: "early" },
     ],
-    needs: "Nothing. You'll see the bank's reply when it lands.",
+    needs: "Nothing. You'll see the lender's reply when it lands.",
     needsYou: false,
     tally: { messages: 4, minutes: 150, billed: 62400, needed: 0 },
     patches: [

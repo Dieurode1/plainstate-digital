@@ -40,7 +40,7 @@ const services = [
   {
     n: "02",
     title: "Business intelligence",
-    body: "Answers, insights and forecasts from your own numbers. See where cash, sales and customers are heading, and why, before it shows up in the bank.",
+    body: "Answers, insights and forecasts from your own numbers. See where cash, sales and customers are heading, and why, before it becomes a surprise.",
     href: "/services/business-intelligence",
   },
   {

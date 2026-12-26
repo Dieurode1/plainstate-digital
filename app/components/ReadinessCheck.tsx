@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
 type Stage = 0 | 1 | 2;
-type DocId = "email" | "contract" | "invoice" | "sheet" | "bank";
+type DocId = "email" | "contract" | "invoice" | "sheet" | "payment";
 type Field = { k: string; label: string; value: string; quote: string };
 type Doc = {
   id: DocId;
@@ -108,22 +108,22 @@ const DOCS: Doc[] = [
     ],
   },
   {
-    id: "bank",
-    kind: "Bank deposit",
-    source: "Bank download",
+    id: "payment",
+    kind: "Customer payment",
+    source: "Payment export",
     problem: "No category. No match.",
     organized: "Labeled and matched",
     link: "Rosa Delgado · pays invoice 1042",
     icon: svg(
       <>
-        <path d="M3.5 9.5L12 4.5l8.5 5" />
-        <path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17" />
+        <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+        <path d="M3.5 10h17M7 14.5h4" />
       </>
     ),
     fields: [
-      { k: "payment", label: "Payment", value: "$4,860", quote: "4,860.00 CR" },
+      { k: "payment", label: "Payment", value: "$4,860", quote: "4,860.00" },
       { k: "date", label: "Date", value: "Mar 21, 2026", quote: "03/21/26" },
-      { k: "category", label: "Category", value: "Customer payment", quote: "DEP" },
+      { k: "category", label: "Category", value: "Customer payment", quote: "PMT" },
       { k: "pays", label: "Pays", value: "Invoice 1042", quote: "SQ *DELGADO R" },
     ],
   },
@@ -134,7 +134,7 @@ const STAGES = [
     name: "Messy",
     next: "Clean it up →",
     caption: "Everything about one customer and one job, spread across five places.",
-    tally: "9,800 invoices · 380 contracts · 6,000 emails · 4 customer spreadsheets · 3 years of bank downloads",
+    tally: "9,800 invoices · 380 contracts · 6,000 emails · 4 customer spreadsheets · 3 years of payment exports",
     pct: 6,
     note: "This is how most businesses look inside. Anyone can open these files, but no system can tell they're the same person, what's owed or what's due.",
   },
@@ -311,20 +311,20 @@ function DocView({ id, stage, focusK }: { id: DocId; stage: Stage; focusK: strin
       </div>
       <div className="grid grid-cols-[52px_1fr_auto] gap-2 border-t border-line px-2.5 py-1.5 text-[#a3a8ad]">
         <span>03/20/26</span>
-        <span>CARD FUEL 4401</span>
-        <span>-62.18</span>
+        <span>CARD M ORTIZ</span>
+        <span>289.00</span>
       </div>
       <div className={`grid grid-cols-[52px_1fr_auto] gap-2 border-t border-line px-2.5 py-1.5 ${stage === 0 ? "bg-[rgba(244,235,221,0.7)]" : ""}`}>
         <span>{m("date", "03/21/26")}</span>
         <span>
-          {m("category", "DEP")} {m("pays", "SQ *DELGADO R")}
+          {m("category", "PMT")} {m("pays", "SQ *DELGADO R")}
         </span>
-        <span>{m("payment", "4,860.00 CR")}</span>
+        <span>{m("payment", "4,860.00")}</span>
       </div>
       <div className="grid grid-cols-[52px_1fr_auto] gap-2 border-t border-line px-2.5 py-1.5 text-[#a3a8ad]">
         <span>03/21/26</span>
-        <span>ACH PAYROLL</span>
-        <span>-11,940.00</span>
+        <span>CHECK J LIN</span>
+        <span>640.00</span>
       </div>
     </div>
   );
@@ -527,7 +527,7 @@ function RecordPanel({ stage, focus, onFocus }: { stage: Stage; focus: Focus; on
                 <ul>
                   <Fact label="Work" value="AC condenser replacement" doc="invoice" k="job" {...fp} />
                   <Fact label="Invoiced" value="$4,860, due Apr 18" doc="invoice" k="amount" {...fp} />
-                  <Fact label="Paid" value="Mar 21, in full" doc="bank" k="date" {...fp} />
+                  <Fact label="Paid" value="Mar 21, in full" doc="payment" k="date" {...fp} />
                 </ul>
               </div>
               <div className={group}>
@@ -601,8 +601,8 @@ export function ReadinessCheck() {
             One customer. Five places. <span className="text-accent">One clean record.</span>
           </h2>
           <p className="mt-4 text-lg text-muted">
-            In this sample business, everything about one customer and one job is spread across an email, a PDF, a scan, a spreadsheet and the
-            bank. Step through what cleaning it up and organizing it looks like.
+            In this sample business, everything about one customer and one job is spread across an email, a PDF, a scan, a spreadsheet and a
+            payment list. Step through what cleaning it up and organizing it looks like.
           </p>
         </div>
 

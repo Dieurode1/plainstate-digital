@@ -115,7 +115,7 @@ const content: ServiceContent = {
     },
     {
       q: "What kinds of files can you work with?",
-      a: "Emails, PDFs, scans, invoices, receipts, contracts, forms, spreadsheets and bank and card downloads, plus the customer lists and books already in your systems.",
+      a: "Emails, PDFs, scans, invoices, receipts, contracts, forms, spreadsheets and payment exports, plus the customer lists and books already in your systems.",
     },
     {
       q: "What do you need from my team?",

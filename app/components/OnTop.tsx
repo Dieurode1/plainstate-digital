@@ -1,15 +1,15 @@
 const TRACKS = [
   {
     name: "Front office",
+    scope: "The work your customers see.",
     body: "Sits on top of your existing phone system and calendar to answer after-hours calls, qualify leads and book appointments 24/7.",
     adds: ["Texts back missed callers", "Checks real-time availability", "Books using your exact scheduling rules"],
-    stays: "Your phone system, numbers and calendar",
   },
   {
     name: "Back office",
-    body: "Connects your bank, invoicing and spreadsheets to reconcile daily totals, flag cash dips and draft follow-ups automatically.",
-    adds: ["Reads incoming invoices", "Matches them against bank deposits", "Queues polite payment reminders"],
-    stays: "Your bank, accounting and invoicing tools",
+    scope: "The work they never see.",
+    body: "Connects your schedule, supply orders and invoices to keep stock on track, catch price changes and draft reorders automatically.",
+    adds: ["Reads incoming supplier invoices", "Checks them against what you ordered", "Flags supplies before they run low"],
   },
 ];
 
@@ -22,31 +22,26 @@ export function OnTop() {
         We layer AI into two parts of your business{" "}
         <span className="text-accent">without changing how your team works.</span>
       </h2>
+      <p className="mt-6 max-w-3xl text-[18px] leading-relaxed text-muted">
+        <span className="text-foreground">If your team uses it today, it stays.</span> Here&apos;s what our AI can add on
+        top.
+      </p>
 
-      <ul className="mt-12 grid gap-10 md:grid-cols-2 md:gap-5">
+      <ul className="mt-12 grid gap-5 md:grid-cols-2">
         {TRACKS.map((t) => (
-          <li key={t.name} className="flex flex-col">
-            <div className="deep-card flex-1 p-6 sm:p-8">
-              <p className="eyebrow">What our AI adds on top</p>
-              <h3 className="mt-4 text-[28px] font-light tracking-tight">{t.name}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted">{t.body}</p>
-              <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-[15px]">
-                {t.adds.map((a) => (
-                  <li key={a} className="flex items-center gap-3">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-live" />
-                    {a}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <span aria-hidden="true" className="mx-auto flex h-9 flex-col items-center">
-              <span className="w-px flex-1 bg-live" />
-              <span className="h-2 w-2 rounded-full bg-live" />
-            </span>
-            <div className="mt-1 rounded-[10px] border border-line bg-white px-6 py-4 sm:px-8">
-              <p className="eyebrow">What stays the same</p>
-              <p className="mt-1.5 text-[16px]">{t.stays}</p>
-            </div>
+          <li key={t.name} className="deep-card p-6 sm:p-8">
+            <h3 className="text-[28px] font-light tracking-tight">{t.name}</h3>
+            <p className="mt-1 text-[18px] font-light text-accent">{t.scope}</p>
+            <p className="mt-4 text-[16px] leading-relaxed text-muted">{t.body}</p>
+            <p className="eyebrow mt-5 border-t border-line pt-5">A few examples</p>
+            <ul className="mt-4 space-y-2.5 text-[15px]">
+              {t.adds.map((a) => (
+                <li key={a} className="flex items-center gap-3">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-live" />
+                  {a}
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>

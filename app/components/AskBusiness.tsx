@@ -23,10 +23,10 @@ const questions: Question[] = [
   {
     tag: "What happened",
     q: "How did last month actually go?",
-    steps: ["Read sales, invoices and bank activity", "Compared to September and last October", "Set aside one-time items"],
+    steps: ["Read sales, invoices and expenses", "Compared to September and last October", "Set aside one-time items"],
     answer:
       "Revenue was $51,900, up 6% from September. Profit margin slipped from 22% to 19%, mostly from higher shipping costs. Worth a look before it becomes a habit.",
-    sources: ["Point of sale", "Invoices", "Bank"],
+    sources: ["Point of sale", "Invoices", "Accounting"],
     follow: "Add this to my Monday report",
     done: "Added. You'll get this every Monday at 7 AM.",
     chart: { kind: "month" },
@@ -37,7 +37,7 @@ const questions: Question[] = [
     steps: ["Pulled shipping and supplier bills", "Grouped them by day and delivery speed", "Compared to last quarter"],
     answer:
       "Shipping is up 14%, almost all from rush orders placed on Fridays. Moving the Friday order cutoff to noon would avoid most of them.",
-    sources: ["Invoices", "Bank", "Point of sale"],
+    sources: ["Invoices", "Accounting", "Point of sale"],
     follow: "Alert me if shipping jumps again",
     done: "Done. I'll flag it the day it happens.",
     chart: { kind: "weekdays" },
@@ -45,10 +45,10 @@ const questions: Question[] = [
   {
     tag: "What's next",
     q: "Will we have enough cash for payroll?",
-    steps: ["Read 8 weeks of bank activity", "Matched open invoices to how fast each client pays", "Projected the next 7 weeks"],
+    steps: ["Read 8 weeks of money in and out", "Matched open invoices to how fast each client pays", "Projected the next 7 weeks"],
     answer:
       "Probably not without action. Cash dips about $3,600 below payroll in 3 weeks. Four slow-paying clients owe $18,400, which would cover it.",
-    sources: ["Bank", "Invoices", "Payroll"],
+    sources: ["Accounting", "Invoices", "Payroll"],
     follow: "Draft reminders for these 4",
     done: "Drafted. They're waiting for your OK before anything goes out.",
     chart: { kind: "forecast" },
