@@ -7,8 +7,8 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
 const num = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
 function useCountUp(target: number, run: boolean) {
-  const [shown, setShown] = useState(0);
-  const from = useRef(0);
+  const [shown, setShown] = useState(target);
+  const from = useRef(target);
 
   useEffect(() => {
     if (!run) return;
@@ -131,7 +131,7 @@ export function CostCalculator() {
           </div>
           <p className="border-t border-white/70 pt-4 text-[15px] text-foreground sm:col-span-2">
             Even half of that back is <span className="font-medium">{usd.format(shownHalf)}</span> a year.{" "}
-            <span className="text-muted">And that&apos;s before the costly surprises it helps you catch.</span>
+            <span className="text-muted">And that&apos;s before catching a single missed lead or late invoice.</span>
           </p>
         </div>
 

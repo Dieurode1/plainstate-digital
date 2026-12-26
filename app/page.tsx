@@ -4,6 +4,7 @@ import HeroVisual from "./components/HeroVisual";
 import { AgentApprove } from "./components/AgentApprove";
 import { AskBusiness } from "./components/AskBusiness";
 import { BusinessToday } from "./components/BusinessToday";
+import { OnTop } from "./components/OnTop";
 import { ItNotices } from "./components/ItNotices";
 import { NetworkField } from "./components/NetworkField";
 import { SiteFooter } from "./components/SiteFooter";
@@ -21,6 +22,7 @@ const homeHood = {
   ],
 };
 const checklist = [
+  "Calls go to voicemail when you're busy or closed.",
   "You're making big calls on instinct because the real numbers take too long to get.",
   "You're never quite sure how much cash you'll have a few weeks from now.",
   "Late payments and slow months catch you by surprise.",
@@ -56,7 +58,7 @@ const services = [
 ];
 
 const steps = [
-  { n: "01", title: "Review", body: "A free 30-minute call about how you run your numbers today. You leave knowing where we'd help most and what it's worth to you." },
+  { n: "01", title: "Review", body: "A free 30-minute call about how you run your business today. You leave knowing where we'd help most and what it's worth to you." },
   { n: "02", title: "Plan", body: "If there's a fit, we start with your biggest win and show you which tools we'd use. You get the price and the schedule before any work begins." },
   { n: "03", title: "Set up", body: "We connect it to the systems you already use and test it on your real work. You see it working before it goes live." },
   { n: "04", title: "Support", body: "We keep it running, fix anything that breaks, and keep tuning it based on how your team actually uses it." },
@@ -118,18 +120,28 @@ export default function Home() {
         <div>
           <p className="eyebrow mb-5">For growing businesses</p>
           <h1 className="text-4xl font-light leading-[1.05] tracking-[-0.03em] md:text-6xl">
-            AI that fits your business.{" "}
-            <span className="text-accent">We take care of the rest.</span>
+            AI that runs on top of{" "}
+            <span className="text-accent">the software you already use.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            From answering leads to watching your cash, we find the right tools, connect them to what you already use and keep them running.
+            Keep your current phone number, calendar, CRM and accounting tools. We layer AI on top of your existing setup to capture more leads, sync your numbers and eliminate busywork, with zero rip-and-replace.
           </p>
           <div className="mt-8">
             <ReviewButton />
           </div>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[14.5px] text-foreground">
+            {["Keep your existing apps and phone lines", "We set it up and run it", "You set the limits"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <span aria-hidden="true" className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-full bg-accent-tint text-[10px] text-accent">✓</span>
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
         <HeroVisual />
       </section>
+
+      <OnTop />
 
       <BusinessToday />
 

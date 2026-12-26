@@ -152,7 +152,7 @@ export function HeroVisual() {
         </div>
 
         <div className={`col-start-1 row-start-1 flex flex-col transition-opacity duration-500 ${show(morning)}`}>
-          <CardTop title="While you were closed" status="8:00 AM" />
+          <CardTop title="While you were closed" status="8:00 AM" roomy />
           <div className="mt-3 flex flex-1 flex-col">
             {MORNING.map((m) => (
               <div key={m.title} className="flex flex-1 items-center gap-4 border-t border-line">
@@ -174,11 +174,12 @@ export function HeroVisual() {
   );
 }
 
-function CardTop({ title, status }: { title: string; status: string }) {
+function CardTop({ title, status, roomy = false }: { title: string; status: string; roomy?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-      <span className="eyebrow">{title}</span>
-      <span className="flex items-center gap-1.5 font-mono text-[11px] text-muted">
+      <span className="eyebrow max-sm:!tracking-[0.08em]">{title}</span>
+      <span className="ml-auto rounded bg-foreground/[0.05] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">Sample</span>
+      <span className={`items-center gap-1.5 font-mono text-[11px] text-muted ${roomy ? "hidden lg:flex" : "flex"}`}>
         <span className="h-1.5 w-1.5 rounded-full bg-live" />
         {status}
       </span>
