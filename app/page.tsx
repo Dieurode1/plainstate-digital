@@ -71,7 +71,7 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "What does a technology advisor do?", a: "We help you choose things like AI, phones and internet when you don't have an IT person to do it. We compare the options, tell you what we'd pick, get it set up and stay on afterward." },
+  { q: "What does a technology advisory firm do?", a: "We help you choose things like AI, phones and internet when you don't have an IT person to do it. We compare the options, tell you what we'd pick, get it set up and stay on afterward." },
   { q: "Do I have to switch anything?", a: "No. If what you have works and the price is fair, we'll tell you to keep it." },
   { q: "Do you build the AI yourselves?", a: "Only when we need to. If a good tool already does the job, we set that up. If nothing fits, we build the missing piece." },
   { q: "Is my data safe? Who can see it?", a: "Your data stays yours. On our side, only the small team that runs your systems can get in, and you'll know which tools handle your data before anything starts." },
@@ -126,9 +126,9 @@ export default function Home() {
       <section className="relative isolate mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-10 md:grid-cols-[1.15fr_1fr] md:pt-20">
         <NetworkField />
         <div>
-          <p className="eyebrow mb-5">AI and technology advisors</p>
+          <p className="eyebrow mb-5">AI, phones and internet</p>
           <h1 className="text-4xl font-light leading-[1.05] tracking-[-0.03em] md:text-6xl">
-            The technology advisor for businesses{" "}
+            Technology advisory for businesses{" "}
             <span className="text-accent">without an IT department.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
