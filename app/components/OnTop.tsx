@@ -23,7 +23,7 @@ export function OnTop() {
         <span className="text-accent">without changing how your team works.</span>
       </h2>
       <p className="mt-6 max-w-3xl text-[18px] leading-relaxed text-muted">
-        <span className="text-foreground">If your team uses it today, it stays.</span> Here&apos;s what our AI can add on
+        <span className="text-foreground">You only change what you want to change.</span> Here&apos;s what our AI can add on
         top.
       </p>
 

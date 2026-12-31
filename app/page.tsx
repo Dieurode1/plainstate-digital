@@ -33,24 +33,30 @@ const checklist = [
 const services = [
   {
     n: "01",
-    title: "Clean, organized records",
-    body: "Pulls customer details out of emails, PDFs and spreadsheets, merges the duplicates and puts them in the CRM you already use.",
-    href: "/services/data-cleanup",
-  },
-  {
-    n: "02",
-    title: "Sales and cash forecasts",
-    body: "Reads your sales, invoicing and accounting apps and sends you a plain-English heads-up before a slow month hits.",
-    href: "/services/business-intelligence",
-  },
-  {
-    n: "03",
     title: <>24/7 calls and <span className="whitespace-nowrap">follow-ups</span></>,
     body: "Answers after-hours calls on your existing line, books appointments and chases unsigned paperwork.",
     href: "/services/back-office-support",
   },
   {
+    n: "02",
+    title: "Phones and internet",
+    body: "We compare the phone and internet providers at your address, show you what each one costs and handle the switch if you decide to make one.",
+    href: "/contact",
+  },
+  {
+    n: "03",
+    title: "Clean, organized records",
+    body: "Pulls customer details out of emails, PDFs and spreadsheets, merges the duplicates and puts them in the CRM you already use.",
+    href: "/services/data-cleanup",
+  },
+  {
     n: "04",
+    title: "Sales and cash forecasts",
+    body: "Reads your sales, invoicing and accounting apps and sends you a plain-English heads-up before a slow month hits.",
+    href: "/services/business-intelligence",
+  },
+  {
+    n: "05",
     title: "Apps that talk to each other",
     body: "Connects the tools you already pay for, so a closed deal or completed job updates the rest of your apps.",
     href: "/services/workflow-automation",
@@ -58,13 +64,15 @@ const services = [
 ];
 
 const steps = [
-  { n: "01", title: "Review", body: "A free 30-minute call about how you run your business today. You leave knowing where we'd help most and what it's worth to you." },
-  { n: "02", title: "Plan", body: "If there's a fit, we start with your biggest win and show you which tools we'd use. You get the price and the schedule before any work begins." },
-  { n: "03", title: "Set up", body: "We connect it to the systems you already use and test it on your real work. You see it working before it goes live." },
-  { n: "04", title: "Support", body: "We keep it running, fix anything that breaks, and keep tuning it based on how your team actually uses it." },
+  { n: "01", title: "Review", body: "A free 30-minute call about how you run your business today. Afterward you get a one-page scorecard with what to keep, what to fix and what's worth comparing." },
+  { n: "02", title: "Compare", body: "We put the options that fit side by side, prices included, and tell you which one we'd pick and why. You see the full cost and the schedule before any work begins." },
+  { n: "03", title: "Set up", body: "We work with the provider to get it running and test it with you before it goes live." },
+  { n: "04", title: "Stay on", body: "When something breaks, you call us and we deal with the provider." },
 ];
 
 const faqs = [
+  { q: "What does a technology advisor do?", a: "We help you choose things like AI, phones and internet when you don't have an IT person to do it. We compare the options, tell you what we'd pick, get it set up and stay on afterward." },
+  { q: "Do I have to switch anything?", a: "No. If what you have works and the price is fair, we'll tell you to keep it." },
   { q: "Do you build the AI yourselves?", a: "Only when we need to. If a good tool already does the job, we set that up. If nothing fits, we build the missing piece." },
   { q: "Is my data safe? Who can see it?", a: "Your data stays yours. On our side, only the small team that runs your systems can get in, and you'll know which tools handle your data before anything starts." },
   { q: "How is this different from the AI chatbots I already use?", a: "Those know the internet. This is set up around your business: your numbers, your customers and your rules." },
@@ -118,19 +126,19 @@ export default function Home() {
       <section className="relative isolate mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-10 md:grid-cols-[1.15fr_1fr] md:pt-20">
         <NetworkField />
         <div>
-          <p className="eyebrow mb-5">For growing businesses</p>
+          <p className="eyebrow mb-5">AI and technology advisors</p>
           <h1 className="text-4xl font-light leading-[1.05] tracking-[-0.03em] md:text-6xl">
-            AI that runs on top of{" "}
-            <span className="text-accent">the software you already use.</span>
+            The technology advisor for businesses{" "}
+            <span className="text-accent">without an IT department.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Keep your current phone number, calendar, CRM and accounting tools. We layer AI on top of your existing setup to capture more leads, sync your numbers and eliminate busywork, with zero rip-and-replace.
+            We compare AI, phone and internet providers for you, get you set up and stay on after you sign. If something you have already works, keep it.
           </p>
           <div className="mt-8">
             <ReviewButton />
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[14.5px] text-foreground">
-            {["Keep your existing apps and phone lines", "We set it up and run it", "You set the limits"].map((t) => (
+            {["Keep what already works", "We handle the setup", "We call the provider when something breaks"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <span aria-hidden="true" className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-full bg-accent-tint text-[10px] text-accent">✓</span>
                 {t}
@@ -179,16 +187,16 @@ export default function Home() {
 
       <Reveal>
         <section id="services" className="mx-auto max-w-6xl px-6 py-24">
-          <SectionHeading eyebrow="What we do" title="Four ways we take work off your plate." />
+          <SectionHeading eyebrow="What we do" title="Five ways we take work off your plate." />
           <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">Not another dashboard to check. Built on your own numbers, around how you run your business.</p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             {services.map((s) => (
-              <div key={s.n} className="glass-card flex flex-col p-7">
+              <div key={s.n} className={`glass-card flex flex-col p-7 ${Number(s.n) <= 2 ? "lg:col-span-3" : "lg:col-span-2"} last:sm:max-lg:col-span-2`}>
                 <span className="font-mono text-xs text-accent">{s.n}</span>
                 <h3 className="mt-4 text-xl font-normal">{s.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-muted">{s.body}</p>
                 <Link href={s.href} className="mt-6 text-sm font-medium text-accent hover:underline">
-                  Learn more →
+                  {s.href === "/contact" ? "Ask about yours →" : "Learn more →"}
                 </Link>
               </div>
             ))}
